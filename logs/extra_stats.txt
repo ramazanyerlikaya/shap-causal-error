@@ -1,0 +1,168 @@
+== sign
+               mae   rmse   bias  sign_ok  sign_wrong   smae  regret   rand   best
+method                                                                            
+GCM-GES      0.076  0.110 -0.021    0.882       0.011  0.248   0.102  0.803  0.806
+GCM-LiNGAM   0.096  0.137 -0.051    0.710       0.006  0.304   0.186  0.803  0.806
+GCM-NOTEARS  0.208  0.275 -0.154    0.237       0.006  0.650   0.536  0.803  0.806
+GCM-PC       0.094  0.137 -0.039    0.804       0.005  0.300   0.155  0.803  0.806
+GCM-true     0.020  0.032  0.000    0.996       0.004  0.080   0.017  0.803  0.806
+SHAP-cond    0.095  0.118  0.002    0.989       0.011  0.285   0.123  0.803  0.806
+SHAP-int     0.091  0.121  0.017    0.945       0.055  0.267   0.117  0.803  0.806
+n_big total 2787
+mae
+motif        collider  confounding  direct  latent  mediation  mixed
+method                                                              
+GCM-GES         0.062        0.091   0.016   0.076      0.100  0.111
+GCM-LiNGAM      0.100        0.093   0.075   0.096      0.096  0.114
+GCM-NOTEARS     0.187        0.188   0.268   0.200      0.237  0.168
+GCM-PC          0.142        0.098   0.023   0.087      0.095  0.118
+GCM-true        0.009        0.015   0.016   0.046      0.018  0.014
+SHAP-cond       0.145        0.086   0.027   0.084      0.095  0.130
+SHAP-int        0.143        0.077   0.024   0.077      0.102  0.122
+sign_ok
+motif        collider  confounding  direct  latent  mediation  mixed
+method                                                              
+GCM-GES         0.843        0.786   1.000   0.960      0.884  0.819
+GCM-LiNGAM      0.713        0.689   0.767   0.709      0.697  0.687
+GCM-NOTEARS     0.390        0.309   0.012   0.064      0.186  0.459
+GCM-PC          0.593        0.766   0.972   0.882      0.882  0.726
+GCM-true        1.000        0.998   1.000   0.982      0.997  1.000
+SHAP-cond       1.000        0.973   1.000   0.991      0.990  0.982
+SHAP-int        0.957        0.973   1.000   1.000      0.888  0.854
+sign_wrong
+motif        collider  confounding  direct  latent  mediation  mixed
+method                                                              
+GCM-GES         0.000        0.033     0.0   0.018      0.010  0.003
+GCM-LiNGAM      0.003        0.007     0.0   0.007      0.005  0.017
+GCM-NOTEARS     0.007        0.018     0.0   0.000      0.000  0.011
+GCM-PC          0.003        0.014     0.0   0.007      0.007  0.000
+GCM-true        0.000        0.002     0.0   0.018      0.003  0.000
+SHAP-cond       0.000        0.027     0.0   0.009      0.010  0.018
+SHAP-int        0.043        0.027     0.0   0.000      0.112  0.146
+regret
+motif        collider  confounding  direct  latent  mediation  mixed
+method                                                              
+GCM-GES         0.173        0.104   0.008   0.055      0.109  0.163
+GCM-LiNGAM      0.250        0.218   0.100   0.117      0.183  0.247
+GCM-NOTEARS     0.546        0.442   0.726   0.571      0.512  0.419
+GCM-PC          0.475        0.104   0.011   0.063      0.075  0.200
+GCM-true        0.006        0.009   0.010   0.066      0.004  0.004
+SHAP-cond       0.358        0.130   0.004   0.048      0.065  0.133
+SHAP-int        0.334        0.108   0.008   0.043      0.070  0.142
+GCM-GES mae [0.07  0.083] rmse [0.101 0.12 ] regret [0.081 0.124] sign [0.856 0.906]
+GCM-LiNGAM mae [0.086 0.106] rmse [0.124 0.151] regret [0.155 0.217] sign [0.675 0.747]
+GCM-NOTEARS mae [0.2   0.216] rmse [0.266 0.283] regret [0.499 0.572] sign [0.205 0.27 ]
+GCM-PC mae [0.087 0.1  ] rmse [0.127 0.145] regret [0.127 0.183] sign [0.772 0.835]
+GCM-true mae [0.018 0.021] rmse [0.029 0.035] regret [0.011 0.023] sign [0.992 0.999]
+SHAP-cond mae [0.089 0.1  ] rmse [0.111 0.125] regret [0.099 0.149] sign [0.983 0.995]
+SHAP-int mae [0.085 0.097] rmse [0.112 0.129] regret [0.093 0.142] sign [0.932 0.958]
+mae {'GCM-GES': (np.float64(0.015), '6e-06'), 'GCM-LiNGAM': (np.float64(-0.005), '0.7'), 'GCM-NOTEARS': (np.float64(-0.117), '1e-41'), 'GCM-PC': (np.float64(-0.003), '0.5'), 'GCM-true': (np.float64(0.071), '1e-50'), 'SHAP-cond': (np.float64(-0.004), '0.03')}
+regret {'GCM-GES': (np.float64(0.016), '0.2'), 'GCM-LiNGAM': (np.float64(-0.068), '0.0003'), 'GCM-NOTEARS': (np.float64(-0.418), '4e-36'), 'GCM-PC': (np.float64(-0.037), '0.01'), 'GCM-true': (np.float64(0.101), '2e-16'), 'SHAP-cond': (np.float64(-0.005), '0.4')}
+== multi
+31549 {('Added', 1): 4040, ('Added', 2): 4438, ('Added', 3): 4487, ('Removed', 1): 2890, ('Removed', 2): 3462, ('Removed', 3): 3201, ('Reversed', 1): 2796, ('Reversed', 2): 3241, ('Reversed', 3): 2994}
+SCMs with all nine cells 300
+               tv   prop  empty              ci
+kind     k                                     
+Added    1  0.051  0.045  0.000  [0.046, 0.057]
+         2  0.061  0.070  0.000  [0.056, 0.066]
+         3  0.068  0.088  0.000  [0.062, 0.073]
+Removed  1  0.238  0.271  0.009  [0.229, 0.247]
+         2  0.451  0.501  0.039  [0.436, 0.466]
+         3  0.667  0.709  0.280  [0.646, 0.688]
+Reversed 1  0.293  0.360  0.010  [0.286, 0.301]
+         2  0.508  0.615  0.043   [0.497, 0.52]
+         3  0.711  0.827  0.295  [0.693, 0.728]
+SHAP on same SCMs 0.219
+{('Added', 1): 0.932, ('Added', 2): 0.892, ('Added', 3): 0.872, ('Removed', 1): 0.419, ('Removed', 2): 0.219, ('Removed', 3): 0.121, ('Reversed', 1): 0.32, ('Reversed', 2): 0.143, ('Reversed', 3): 0.08}
+3 added vs 1 removed / reversed 0.068 0.238 6.792801117507828e-51 0.993
+nonzero vectors only, SCM means              mean  size
+kind     k             
+Added    1  0.051   300
+         2  0.061   300
+         3  0.068   300
+Removed  1  0.230   300
+         2  0.422   300
+         3  0.523   249
+Reversed 1  0.285   300
+         2  0.481   300
+         3  0.578   249
+equal weight per SCM                 w  empty
+kind     k              
+Added    1  93.15   0.00
+         2  89.25   0.00
+         3  87.18   0.00
+Removed  1  41.87   0.91
+         2  21.93   3.94
+         3  12.11  27.97
+Reversed 1  32.05   1.04
+         2  14.33   4.34
+         3   7.99  29.48
+equal weight per graph                 w  empty
+kind     k              
+Added    1  92.97   0.00
+         2  89.21   0.00
+         3  87.16   0.00
+Removed  1  44.95   0.93
+         2  24.49   4.30
+         3  15.62  18.18
+Reversed 1  33.76   1.11
+         2  16.01   4.84
+         3  10.42  20.14
+== coll
+method                   GCM-GES  GCM-PC  GCM-true  SHAP-cond  SHAP-int
+cond                                                                   
+control                    0.028   0.114     0.019      0.146     0.158
+common effect of causes    0.076   0.186     0.019      0.277     0.174
+effect of target           0.024   0.101     0.019      0.402     0.388
+combined                   0.295   0.438     0.019      0.474     0.424
+{'control': 0.557, 'common effect of causes': 0.557, 'effect of target': 0.676, 'combined': 0.674}
+SHAP-int {'control': [np.float64(0.148), np.float64(0.168)], 'common effect of causes': [np.float64(0.164), np.float64(0.186)], 'effect of target': [np.float64(0.353), np.float64(0.422)], 'combined': [np.float64(0.386), np.float64(0.462)]}
+   [('common effect of causes', 'control', np.float64(0.016), '2e-07'), ('effect of target', 'control', np.float64(0.23), '7e-15'), ('combined', 'control', np.float64(0.266), '7e-15'), ('combined', 'effect of target', np.float64(0.036), '0.03')]
+SHAP-cond {'control': [np.float64(0.139), np.float64(0.154)], 'common effect of causes': [np.float64(0.255), np.float64(0.299)], 'effect of target': [np.float64(0.382), np.float64(0.421)], 'combined': [np.float64(0.45), np.float64(0.497)]}
+   [('common effect of causes', 'control', np.float64(0.131), '7e-15'), ('effect of target', 'control', np.float64(0.255), '7e-15'), ('combined', 'control', np.float64(0.327), '7e-15'), ('combined', 'effect of target', np.float64(0.072), '2e-07')]
+GCM-GES {'control': [np.float64(0.02), np.float64(0.042)], 'common effect of causes': [np.float64(0.045), np.float64(0.111)], 'effect of target': [np.float64(0.019), np.float64(0.031)], 'combined': [np.float64(0.224), np.float64(0.366)]}
+   [('common effect of causes', 'control', np.float64(0.047), '0.001'), ('effect of target', 'control', np.float64(-0.004), '0.4'), ('combined', 'control', np.float64(0.267), '7e-07'), ('combined', 'effect of target', np.float64(0.27), '7e-07')]
+GCM-true {'control': [np.float64(0.017), np.float64(0.022)], 'common effect of causes': [np.float64(0.017), np.float64(0.022)], 'effect of target': [np.float64(0.017), np.float64(0.022)], 'combined': [np.float64(0.017), np.float64(0.022)]}
+/usr/local/lib/python3.13/site-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+   [('common effect of causes', 'control', np.float64(0.0), 'nan'), ('effect of target', 'control', np.float64(0.0), 'nan'), ('combined', 'control', np.float64(0.0), 'nan'), ('combined', 'effect of target', np.float64(0.0), 'nan')]
+control SHAP-int [0.45  0.393 0.052 0.053 0.052]
+control SHAP-cond [0.454 0.401 0.048 0.048 0.048]
+common effect of causes SHAP-int [0.443 0.383 0.067 0.053 0.054]
+common effect of causes SHAP-cond [0.384 0.339 0.18  0.048 0.049]
+effect of target SHAP-int [0.33  0.283 0.302 0.043 0.043]
+effect of target SHAP-cond [0.318 0.28  0.328 0.037 0.037]
+combined SHAP-int [0.302 0.275 0.328 0.053 0.042]
+combined SHAP-cond [0.269 0.257 0.294 0.141 0.038]
+== mc
+               prop      tv     dtv
+m    kind                          
+200  Added   0.0830  0.0631  0.0211
+     Repeat  0.0493  0.0415 -0.0004
+500  Added   0.0556  0.0546  0.0150
+     Repeat  0.0310  0.0393 -0.0001
+1000 Added   0.0420  0.0504  0.0119
+     Repeat  0.0216  0.0387  0.0002
+4000 Added   0.0295  0.0474  0.0088
+     Repeat  0.0108  0.0385 -0.0001
+{(200, 'Added'): 478, (200, 'Repeat'): 120, (500, 'Added'): 478, (500, 'Repeat'): 120, (1000, 'Added'): 478, (1000, 'Repeat'): 120, (4000, 'Added'): 478, (4000, 'Repeat'): 120}
+200 120 1e-16
+500 120 5e-18
+1000 120 1e-17
+4000 120 4e-21
+== notears
+                                   shd     f1  empty     tv
+data                   lam  thr                            
+raw                    0.05 0.2  0.380  0.950  0.000    NaN
+raw, then standardized 0.05 0.2  5.600  0.221  0.587    NaN
+standardized           0.01 0.1  6.363  0.243  0.480  0.774
+                            0.2  5.650  0.243  0.497  0.776
+                            0.3  5.200  0.235  0.527  0.787
+                       0.05 0.1  5.597  0.253  0.473  0.767
+                            0.2  4.840  0.248  0.503  0.774
+                            0.3  4.453  0.237  0.537  0.787
+                       0.10 0.1  4.167  0.363  0.307  0.660
+                            0.2  3.797  0.332  0.390  0.700
+                            0.3  3.830  0.276  0.497  0.763
+same linear, standardized {'shd': 5.327, 'f1': 0.242, 'empty': 0.527}
+{(0.01, 0.1): 0.565, (0.01, 0.2): 0.555, (0.01, 0.3): 0.549, (0.05, 0.1): 0.558, (0.05, 0.2): 0.545, (0.05, 0.3): 0.541, (0.1, 0.1): 0.51, (0.1, 0.2): 0.507, (0.1, 0.3): 0.529}

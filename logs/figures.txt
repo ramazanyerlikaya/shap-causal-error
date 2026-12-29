@@ -1,0 +1,33 @@
+Correlation & .037 {\scriptsize[.033, .041]} & .240 {\scriptsize[.221, .258]} & .239 {\scriptsize[.219, .258]} & \textbf{.139} {\scriptsize[.124, .155]} & .437 {\scriptsize[.399, .474]} & .324 {\scriptsize[.275, .374]} \\\addlinespace[2pt]
+Interventional SHAP & .041 {\scriptsize[.038, .045]} & \textbf{.181} {\scriptsize[.163, .198]} & \textbf{.181} {\scriptsize[.167, .195]} & .201 {\scriptsize[.185, .216]} & .415 {\scriptsize[.367, .464]} & \textbf{.293} {\scriptsize[.253, .336]} \\
+Conditional SHAP & .048 {\scriptsize[.043, .053]} & .190 {\scriptsize[.177, .203]} & .204 {\scriptsize[.190, .218]} & .141 {\scriptsize[.132, .150]} & .437 {\scriptsize[.405, .470]} & .301 {\scriptsize[.266, .338]} \\\addlinespace[2pt]
+Causal Shapley (true) & .052 {\scriptsize[.049, .055]} & .148 {\scriptsize[.133, .165]} & .186 {\scriptsize[.173, .200]} & .108 {\scriptsize[.097, .119]} & .339 {\scriptsize[.309, .370]} & .235 {\scriptsize[.200, .273]} \\
+GCM (true graph) & .026 {\scriptsize[.024, .028]} & .029 {\scriptsize[.025, .033]} & .123 {\scriptsize[.107, .140]} & .028 {\scriptsize[.024, .031]} & .018 {\scriptsize[.015, .022]} & .023 {\scriptsize[.020, .027]} \\\addlinespace[2pt]
+GCM (PC) & .051 {\scriptsize[.039, .065]} & .289 {\scriptsize[.237, .342]} & .248 {\scriptsize[.226, .273]} & .183 {\scriptsize[.157, .212]} & .569 {\scriptsize[.491, .647]} & .367 {\scriptsize[.293, .446]} \\
+GCM (GES) & \textbf{.026} {\scriptsize[.023, .028]} & .272 {\scriptsize[.220, .325]} & .199 {\scriptsize[.180, .219]} & .215 {\scriptsize[.181, .253]} & \textbf{.231} {\scriptsize[.152, .318]} & .306 {\scriptsize[.238, .382]} \\
+GCM (LiNGAM) & .246 {\scriptsize[.166, .336]} & .339 {\scriptsize[.241, .443]} & .342 {\scriptsize[.287, .399]} & .304 {\scriptsize[.214, .397]} & .366 {\scriptsize[.273, .462]} & .364 {\scriptsize[.263, .462]} \\
+GCM (NOTEARS) & .984 {\scriptsize[.967, .996]} & .675 {\scriptsize[.614, .739]} & .919 {\scriptsize[.878, .958]} & .779 {\scriptsize[.721, .834]} & .692 {\scriptsize[.625, .759]} & .585 {\scriptsize[.492, .678]} \\
+max seed SD {'CausalSV': 0.004, 'Corr': 0.004, 'GCM-GES': 0.018, 'GCM-LiNGAM': 0.03, 'GCM-NOTEARS': 0.052, 'GCM-PC': 0.038, 'GCM-true': 0.003, 'SHAP-cond': 0.004, 'SHAP-int': 0.007}
+zero {'GCM-GES': 0.029, 'GCM-LiNGAM': 0.077, 'GCM-NOTEARS': 0.501, 'GCM-PC': 0.066, 'GCM-true': 0.0}
+{'collider': 0.2, 'confounding': 0.373, 'direct': 0.96, 'latent': 0.7, 'mediation': 0.473, 'mixed': 0.3}
+tv nonzero {'GCM-GES': 0.185, 'GCM-LiNGAM': 0.271, 'GCM-NOTEARS': 0.544, 'GCM-PC': 0.234, 'GCM-true': 0.041}
+NOTEARS nonzero SHAP 0.2758124924710519 0.1870824053452116
+   panel      kind      group  x  scms    mean      lo      hi
+0      a     Added        all  1   300  0.0512  0.0463  0.0565
+1      a   Removed        all  1   300  0.2395  0.2320  0.2473
+2      a  Reversed        all  1   300  0.2946  0.2876  0.3013
+3      b     Added  touches Y  1   300  0.0173  0.0161  0.0186
+4      b     Added  elsewhere  1   300  0.0078  0.0071  0.0084
+5      b   Removed  touches Y  1   200  0.3361  0.3140  0.3605
+6      b   Removed  elsewhere  1   200  0.0599  0.0526  0.0675
+7      b  Reversed  touches Y  1   200  0.4110  0.3880  0.4357
+8      b  Reversed  elsewhere  1   200  0.1581  0.1510  0.1653
+9      c     Added        all  1   300  0.0514  0.0465  0.0566
+10     c     Added        all  2   300  0.0606  0.0557  0.0658
+11     c     Added        all  3   300  0.0676  0.0625  0.0730
+12     c   Removed        all  1   300  0.2379  0.2290  0.2468
+13     c   Removed        all  2   300  0.4508  0.4356  0.4661
+14     c   Removed        all  3   300  0.6666  0.6456  0.6885
+15     c  Reversed        all  1   300  0.2932  0.2855  0.3007
+16     c  Reversed        all  2   300  0.5084  0.4969  0.5196
+17     c  Reversed        all  3   300  0.7109  0.6935  0.7284

@@ -1,0 +1,208 @@
+== decision score
+reproduces stored regret, max abs diff 0.0
+             centred  common  changed
+method                               
+GCM-GES       0.1020  0.1028   0.0144
+GCM-LiNGAM    0.1857  0.1862   0.0111
+GCM-NOTEARS   0.5359  0.5339   0.0044
+GCM-PC        0.1549  0.1554   0.0178
+GCM-true      0.0167  0.0181   0.0222
+True curves   0.0001  0.0000   0.0033
+changed share of data sets {'GCM-GES': 0.014, 'GCM-LiNGAM': 0.011, 'GCM-NOTEARS': 0.004, 'GCM-PC': 0.018, 'GCM-true': 0.022, 'True curves': 0.003}
+GCM-GES common-centred (0.0009, [-0.0011, 0.003], 'p=0.51')
+GCM-LiNGAM common-centred (0.0006, [-0.0019, 0.0033], 'p=0.59')
+GCM-NOTEARS common-centred (-0.002, [-0.0059, 0.0016], 'p=0.27')
+GCM-PC common-centred (0.0005, [-0.0027, 0.0038], 'p=0.92')
+GCM-true common-centred (0.0014, [-0.0006, 0.0038], 'p=0.18')
+True curves common-centred (-0.0001, [-0.0002, 0.0], 'p=0.32')
+motif        direct  confounding  latent  mediation  collider  mixed
+method                                                              
+GCM-GES       0.008        0.104   0.055      0.109     0.173  0.163
+GCM-LiNGAM    0.100        0.218   0.117      0.183     0.250  0.247
+GCM-NOTEARS   0.726        0.442   0.571      0.512     0.546  0.419
+GCM-PC        0.011        0.104   0.063      0.075     0.475  0.200
+GCM-true      0.010        0.009   0.066      0.004     0.006  0.004
+True curves   0.000        0.000   0.000      0.000     0.000  0.000
+motif        direct  confounding  latent  mediation  collider  mixed
+method                                                              
+GCM-GES       0.008        0.103   0.060      0.109     0.175  0.163
+GCM-LiNGAM    0.099        0.218   0.117      0.182     0.248  0.254
+GCM-NOTEARS   0.726        0.437   0.571      0.512     0.546  0.411
+GCM-PC        0.011        0.101   0.069      0.073     0.481  0.197
+GCM-true      0.008        0.010   0.075      0.002     0.008  0.006
+True curves   0.000        0.000   0.000      0.000     0.000  0.000
+motif        direct  confounding  latent  mediation  collider  mixed
+method                                                              
+GCM-GES       0.020        0.007   0.013      0.033     0.007  0.007
+GCM-LiNGAM    0.007        0.013   0.000      0.020     0.013  0.013
+GCM-NOTEARS   0.000        0.007   0.000      0.000     0.013  0.007
+GCM-PC        0.013        0.013   0.020      0.033     0.007  0.020
+GCM-true      0.027        0.040   0.027      0.013     0.013  0.013
+True curves   0.000        0.000   0.020      0.000     0.000  0.000
+SHAP minus GES, common score (0.015, [-0.012, 0.042], 'p=0.28')
+== hiding, action sets
+                    regret_all  regret_avail  regret_common  regret_common_c  picks_C
+cond     method                                                                      
+hidden   GCM-GES         0.204         0.086          0.086            0.086    0.000
+         GCM-PC          0.224         0.107          0.107            0.107    0.007
+         GCM-true        0.225         0.107          0.107            0.107    0.000
+         SHAP-cond       0.197         0.079          0.079              NaN    0.000
+         SHAP-int        0.192         0.074          0.074              NaN    0.000
+observed GCM-GES         0.104         0.104          0.082            0.085    0.280
+         GCM-PC          0.104         0.104          0.095            0.093    0.273
+         GCM-true        0.009         0.009          0.012            0.013    0.460
+         SHAP-cond       0.130         0.130          0.065              NaN    0.140
+         SHAP-int        0.108         0.108          0.011              NaN    0.293
+reproduces hide.csv 0.0
+GCM-GES regret_all hidden-observed (0.1, [0.044, 0.161], 'p=0.001')
+GCM-GES regret_avail hidden-observed (-0.018, [-0.059, 0.027], 'p=0.28')
+GCM-GES regret_common hidden-observed (0.004, [-0.03, 0.039], 'p=0.66')
+GCM-GES regret_common_c hidden-observed (0.002, [-0.031, 0.035], 'p=0.69')
+GCM-PC regret_all hidden-observed (0.12, [0.073, 0.172], 'p=1.9e-05')
+GCM-PC regret_avail hidden-observed (0.002, [-0.027, 0.034], 'p=0.98')
+GCM-PC regret_common hidden-observed (0.012, [-0.025, 0.046], 'p=0.31')
+GCM-PC regret_common_c hidden-observed (0.014, [-0.022, 0.046], 'p=0.29')
+GCM-true regret_all hidden-observed (0.216, [0.162, 0.276], 'p=2.4e-08')
+GCM-true regret_avail hidden-observed (0.098, [0.061, 0.139], 'p=7.7e-06')
+GCM-true regret_common hidden-observed (0.095, [0.058, 0.136], 'p=1e-05')
+GCM-true regret_common_c hidden-observed (0.095, [0.058, 0.136], 'p=1.2e-05')
+SHAP-cond regret_all hidden-observed (0.067, [0.02, 0.123], 'p=0.007')
+SHAP-cond regret_avail hidden-observed (-0.05, [-0.091, -0.007], 'p=0.025')
+SHAP-cond regret_common hidden-observed (0.014, [-0.006, 0.036], 'p=0.13')
+SHAP-int regret_all hidden-observed (0.084, [0.031, 0.144], 'p=0.0067')
+SHAP-int regret_avail hidden-observed (-0.033, [-0.081, 0.016], 'p=0.18')
+SHAP-int regret_common hidden-observed (0.063, [0.032, 0.101], 'p=9.1e-05')
+== same eight actions: Holm over 5
+{'GCM-GES': '0.658', 'GCM-PC': '0.612', 'GCM-true': '5.1e-05', 'SHAP-cond': '0.399', 'SHAP-int': '0.000366'}
+== hiding: Holm over 15, difference of changes
+GCM-GES mae 0.021 raw 0.00073 Holm 0.0036
+GCM-GES tv 0.016 raw 0.18 Holm 0.18
+GCM-GES regret 0.1 raw 0.001 Holm 0.004
+GCM-PC mae 0.031 raw 1.9e-08 Holm 1.7e-07
+GCM-PC tv 0.046 raw 0.00057 Holm 0.0034
+GCM-PC regret 0.12 raw 1.9e-05 Holm 0.00013
+GCM-true mae 0.047 raw 1.8e-14 Holm 2.1e-13
+GCM-true tv 0.122 raw 5.9e-14 Holm 5.9e-13
+GCM-true regret 0.216 raw 2.4e-08 Holm 1.9e-07
+SHAP-cond mae 0.034 raw 5.3e-15 Holm 6.9e-14
+SHAP-cond tv 0.055 raw 3.4e-14 Holm 3.7e-13
+SHAP-cond regret 0.067 raw 0.007 Holm 0.02
+SHAP-int mae 0.064 raw 1.8e-15 Holm 2.7e-14
+SHAP-int tv 0.125 raw 1.8e-15 Holm 2.7e-14
+SHAP-int regret 0.084 raw 0.0067 Holm 0.02
+dTV int - dTV cond (0.07, [0.057, 0.083], 'p=3.4e-14')
+hidden int-cond (-0.024, [-0.035, -0.013], 'p=0.00019')
+share of SCMs with larger TV 1.0
+hidden regret GCM-true minus int (0.033, [0.006, 0.061], 'p=0.031')
+== removed edges
+Added -0.1673 [-0.1855, -0.1492] quartiles [-0.228, -0.132, -0.04] wins SCM mean 0.928 wins over graphs 0.916 worse in 0.023
+Removed 0.021 [0.0001, 0.0413] quartiles [-0.044, 0.055, 0.172] wins SCM mean 0.422 wins over graphs 0.492 worse in 0.653
+Reversed 0.076 [0.0613, 0.0905] quartiles [0.029, 0.095, 0.177] wins SCM mean 0.32 wins over graphs 0.356 worse in 0.823
+Added stratified by motif [-0.1788, -0.1564]
+Removed stratified by motif [0.0091, 0.0321]
+Reversed stratified by motif [0.0655, 0.0858]
+direct {'Added': (np.float64(-0.01), -0.013, -0.008), 'Removed': (np.float64(0.209), 0.205, 0.212), 'Reversed': (np.float64(0.209), 0.205, 0.212)}
+confounding {'Added': (np.float64(-0.14), -0.156, -0.126), 'Removed': (np.float64(0.036), 0.026, 0.047), 'Reversed': (np.float64(0.086), 0.076, 0.095)}
+latent {'Added': (np.float64(-0.048), -0.062, -0.036), 'Removed': (np.float64(0.168), 0.155, 0.181), 'Reversed': (np.float64(0.168), 0.155, 0.181)}
+mediation {'Added': (np.float64(-0.166), -0.182, -0.15), 'Removed': (np.float64(0.038), 0.025, 0.049), 'Reversed': (np.float64(0.066), 0.056, 0.076)}
+collider {'Added': (np.float64(-0.384), -0.432, -0.338), 'Removed': (np.float64(-0.236), -0.285, -0.189), 'Reversed': (np.float64(-0.072), -0.115, -0.031)}
+mixed {'Added': (np.float64(-0.255), -0.299, -0.214), 'Removed': (np.float64(-0.089), -0.135, -0.047), 'Reversed': (np.float64(0.0), -0.04, 0.037)}
+== valid vectors
+GCM-GES valid 97.1 TV valid 0.185 SHAP same 0.216
+GCM-LiNGAM valid 92.3 TV valid 0.271 SHAP same 0.216
+GCM-NOTEARS valid 49.9 TV valid 0.544 SHAP same 0.276
+GCM-PC valid 93.4 TV valid 0.234 SHAP same 0.212
+GCM-true valid 100.0 TV valid 0.041 SHAP same 0.219
+SCMs left 284 data sets by motif {'collider': 100, 'confounding': 132, 'direct': 140, 'latent': 146, 'mediation': 135, 'mixed': 116}
+all three valid 769 {'GCM-GES': 0.176, 'GCM-LiNGAM': 0.269, 'GCM-PC': 0.227} 0.208
+== extensions
+status                    cycle  new v-structure  valid
+n    alpha sigma method                                
+250  0.050 1.00  GCM-GES      0                0    900
+                 GCM-PC       0                7    893
+500  0.050 1.00  GCM-GES      0                0    900
+                 GCM-PC       0                6    894
+1000 0.001 1.00  GCM-PC       0                7    893
+     0.010 1.00  GCM-PC       0                8    892
+     0.050 0.25  GCM-GES      0                0    900
+                 GCM-PC       3                6    891
+           0.50  GCM-GES      0                0    900
+                 GCM-PC       0               10    890
+           1.00  GCM-GES      0                0    900
+                 GCM-PC       0                8    892
+           2.00  GCM-GES      0                0    900
+                 GCM-PC       8                5    887
+     0.100 1.00  GCM-PC       2                6    892
+     0.200 1.00  GCM-PC      12                8    880
+2000 0.050 1.00  GCM-GES      0                0    900
+                 GCM-PC       1                7    892
+4000 0.050 1.00  GCM-GES      0                0    900
+                 GCM-PC       4                8    888
+undirected max {'GCM-GES': 11, 'GCM-PC': 11} complete search True capped {'GCM-GES': 8, 'GCM-PC': 7}
+cyclic outputs 30 edges removed {1: 28, 2: 2}
+== Markov-equivalent pairs
+{False: 2907, True: 873} {'confounding': 300, 'mediation': 300, 'mixed': 273}
+covered 146 {'true': 0.027, 'rev': 0.194, 'avg': 0.096} (0.098, [0.089, 0.108], 'p=1e-25')
+not covered 299 {'true': 0.041, 'rev': 0.332, 'avg': 0.129}
+covered at Y 9 {'true': 0.025, 'rev': 0.502, 'avg': 0.152}
+== T vs D
+direct max 0.0
+latent max 0.0
+collider max 0.0
+== SHAP versus direct effect, absolute scale
+                ma     mt
+motif                    
+collider     0.143  0.143
+confounding  0.039  0.077
+direct       0.024  0.024
+latent       0.077  0.077
+mediation    0.036  0.102
+mixed        0.084  0.122
+== protein data
+     seed   method   shd  edges  undirected status  candidates  used  edges_kept
+0       0       PC  26.0   20.0         1.0  cycle         1.0   1.0        18.0
+1       0      GES  34.0   34.0         1.0  valid         2.0   2.0        34.0
+2       0   LiNGAM  26.0   30.0         0.0  valid         1.0   1.0        30.0
+3       0  NOTEARS  20.0   11.0         0.0  valid         1.0   1.0        11.0
+84      1       PC  27.0   19.0         3.0  valid         6.0   6.0        19.0
+85      1      GES  28.0   33.0         2.0  valid         4.0   4.0        33.0
+86      1   LiNGAM  30.0   34.0         0.0  valid         1.0   1.0        34.0
+87      1  NOTEARS  18.0   12.0         0.0  valid         1.0   1.0        12.0
+168     2       PC  26.0   19.0         1.0  valid         2.0   2.0        19.0
+169     2      GES  30.0   36.0         2.0  valid         3.0   3.0        36.0
+170     2   LiNGAM  27.0   31.0         0.0  valid         1.0   1.0        31.0
+171     2  NOTEARS  19.0   11.0         0.0  valid         1.0   1.0        11.0
+             shd              f1        
+            mean     std    mean     std
+method                                  
+GES      30.6667  3.0551  0.2607  0.1258
+LiNGAM   27.6667  2.0817  0.3500  0.0369
+NOTEARS  19.0000  1.0000  0.2268  0.0345
+PC       26.3333  0.5774  0.1783  0.0279
+               false            top1         zero
+                mean     std    mean     std     
+method                                           
+Corr          0.6326  0.0017  0.5667  0.0577  0.0
+GCM-GES       0.7517  0.1392  0.2667  0.1528  3.0
+GCM-LiNGAM    0.5507  0.0124  0.4667  0.0577  0.0
+GCM-NOTEARS   0.6991  0.1149  0.3667  0.0577  2.0
+GCM-PC        0.7084  0.1353  0.3667  0.1528  6.0
+SHAP-cond     0.5644  0.0111  0.5667  0.0577  0.0
+SHAP-int      0.5864  0.0106  0.5333  0.0577  0.0
+SHAP-int-100  0.5855  0.0065  0.5667  0.0577  0.0
+R2 0.70391
+chance 0.5900000000000001
+{'Corr': '0.32', 'GCM-GES': '0.43', 'GCM-LiNGAM': '0.92', 'GCM-NOTEARS': '0.43', 'GCM-PC': '0.28', 'SHAP-cond': '0.85', 'SHAP-int': '1.00', 'SHAP-int-100': '1.00'}
+fits valid for all 21 {'Corr': 0.651, 'GCM-GES': 0.78, 'GCM-LiNGAM': 0.602, 'GCM-NOTEARS': 0.635, 'GCM-PC': 0.686, 'SHAP-cond': 0.566, 'SHAP-int': 0.569, 'SHAP-int-100': 0.568} chance 0.638
+valid pairs, share and even split on the same pairs
+               false  chance  pairs
+method                             
+Corr          0.6326  0.5900     30
+GCM-GES       0.7517  0.6207     27
+GCM-LiNGAM    0.5507  0.5900     30
+GCM-NOTEARS   0.6991  0.5893     28
+GCM-PC        0.7084  0.6208     24
+SHAP-cond     0.5644  0.5900     30
+SHAP-int      0.5864  0.5900     30
+SHAP-int-100  0.5855  0.5900     30
+top feature equal, 100 vs 200 test cells 0.9666666666666667

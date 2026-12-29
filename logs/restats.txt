@@ -1,0 +1,33 @@
+== leave one motif out
+None {'SHAP-int': 0.219, 'SHAP-cond': 0.22, 'GCM-GES': 0.208, 'GCM-PC': 0.284, 'GCM-LiNGAM': 0.327} p GES-SHAP 0.026
+collider {'SHAP-int': 0.179, 'SHAP-cond': 0.177, 'GCM-GES': 0.203, 'GCM-PC': 0.228, 'GCM-LiNGAM': 0.319} p GES-SHAP 0.99
+confounding {'SHAP-int': 0.226, 'SHAP-cond': 0.226, 'GCM-GES': 0.195, 'GCM-PC': 0.284, 'GCM-LiNGAM': 0.324} p GES-SHAP 0.00028
+direct {'SHAP-int': 0.254, 'SHAP-cond': 0.255, 'GCM-GES': 0.245, 'GCM-PC': 0.331, 'GCM-LiNGAM': 0.343} p GES-SHAP 0.18
+latent {'SHAP-int': 0.226, 'SHAP-cond': 0.223, 'GCM-GES': 0.21, 'GCM-PC': 0.292, 'GCM-LiNGAM': 0.324} p GES-SHAP 0.0061
+mediation {'SHAP-int': 0.222, 'SHAP-cond': 0.236, 'GCM-GES': 0.207, 'GCM-PC': 0.305, 'GCM-LiNGAM': 0.331} p GES-SHAP 0.027
+mixed {'SHAP-int': 0.204, 'SHAP-cond': 0.204, 'GCM-GES': 0.189, 'GCM-PC': 0.268, 'GCM-LiNGAM': 0.319} p GES-SHAP 0.026
+== wins by algorithm
+b             0.0   1.0   2.0   3.0   4.0   5.0
+method                                         
+GCM-GES      0.88  0.91  0.71  0.57  0.35  0.20
+GCM-LiNGAM   0.97  0.88  0.49  0.31  0.19  0.04
+GCM-NOTEARS  1.00  0.86  0.29  0.16  0.06  0.04
+GCM-PC       0.85  0.85  0.63  0.45  0.23  0.19
+without NOTEARS
+b          0.0      1.0       2.0      3.0      4.0       5.0
+mean     0.919    0.877     0.651    0.473    0.247     0.128
+size  2036.000  454.000  1971.000  830.000  744.000  2065.000
+== zero vectors
+{'GCM-GES': 0.029, 'GCM-LiNGAM': 0.077, 'GCM-NOTEARS': 0.501, 'GCM-PC': 0.066, 'GCM-true': 0.0} {'GCM-GES': 0.185, 'GCM-LiNGAM': 0.271, 'GCM-NOTEARS': 0.544, 'GCM-PC': 0.234, 'GCM-true': 0.041}
+NOTEARS nonzero data sets 449 TV=1 but not empty 54
+NOTEARS nonzero: tv 0.544 SHAP same data 0.276 wins 0.187
+== regression
+SHD R2 0.638 out-of-sample 0.637
+types R2 0.773 out-of-sample 0.771
+    {'missing': (np.float64(0.201), 0.167, 0.234), 'extra': (np.float64(0.038), 0.028, 0.047), 'reversed': (np.float64(0.221), 0.208, 0.233), 'undirected': (np.float64(0.09), 0.077, 0.102)}
+controls R2 0.39 out-of-sample 0.37
+controls+SHD R2 0.738 out-of-sample 0.728
+controls+types R2 0.812 out-of-sample 0.803
+    {'missing': (np.float64(0.179), 0.149, 0.209), 'extra': (np.float64(0.015), 0.003, 0.027), 'reversed': (np.float64(0.222), 0.208, 0.235), 'undirected': (np.float64(0.133), 0.116, 0.149)}
+controls+types+at_y R2 0.832 out-of-sample 0.822
+    {'missing': (np.float64(0.098), 0.07, 0.127), 'extra': (np.float64(-0.01), -0.023, 0.003), 'reversed': (np.float64(0.165), 0.149, 0.181), 'undirected': (np.float64(0.084), 0.065, 0.102), 'at_y': (np.float64(0.105), 0.086, 0.124)}
