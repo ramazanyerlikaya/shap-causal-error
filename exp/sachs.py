@@ -10,8 +10,9 @@ def load(f):
 D=load("cyto_full_data.csv"); T=load("cyto_full_target.csv"); V=list(D.columns)
 D=np.log1p(D)   # all raw values are nonnegative; scaling follows inside each split
 G=nx.DiGraph(); G.add_nodes_from(V); G.add_edges_from(map(tuple,T.values)); A0=nx.to_numpy_array(G,nodelist=V).astype(int)
-def job(seed):
-    gcm.util.general.set_random_seed(seed); r=np.random.default_rng(seed); ix=r.permutation(len(D)); tr=D.iloc[ix[:2000]].reset_index(drop=True); te=D.iloc[ix[2000:2200]]; rows=[]; assert not set(ix[:2000])&set(ix[2000:2200])
+def job(seed,ntr=2000,rows_used=None):
+    """rows_used: None = all 7,466 cells; an integer m = only the first m rows"""
+    gcm.util.general.set_random_seed(seed); r=np.random.default_rng(seed); ix=r.permutation(rows_used or len(D)); tr=D.iloc[ix[:ntr]].reset_index(drop=True); te=D.iloc[ix[ntr:ntr+200]]; rows=[]; assert not set(ix[:ntr])&set(ix[ntr:ntr+200])
     mu,sd=tr.mean(),tr.std(); tr=(tr-mu)/sd; te=(te-mu)/sd          # training cells only
     GR={}
     for alg in ["PC","GES","LiNGAM","NOTEARS"]:
