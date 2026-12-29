@@ -1,0 +1,12 @@
+# Python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+scikit-learn==1.9.1
+statsmodels==0.15.0
+networkx==3.7
+shap==0.54.1
+joblib==1.6.0
+matplotlib==3.11.2
+causal-learn==0.1.4.8
+dowhy @ git+https://github.com/py-why/dowhy@d6826290001c1436054818f476bed7e817916a38

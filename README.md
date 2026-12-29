@@ -1,0 +1,55 @@
+# When Do SHAP Values Mislead Causally?
+
+Code, data and results for the article "When Do SHAP Values Mislead Causally? A Controlled Study of Associational vs. Causal Feature Attributions Under Confounding and Mediation" by Ramazan Yerlikaya.
+
+| Folder | Content |
+|---|---|
+| `exp/` | code of all experiments, statistics and figures |
+| `data/` | sample of the synthetic data, source of the protein-signaling data |
+| `res/` | stored results behind every table and figure |
+| `figs/` | figures of the article |
+| `logs/` | output of the statistics scripts |
+
+## Installation
+    python -m venv env && source env/bin/activate     # Python 3.13, on Windows: env\Scripts\activate
+    pip install -r requirements.txt
+
+## Usage
+    python run_all.py --stats    # statistics, tables and figures from the stored results (about one minute)
+    python run_all.py --quick    # small trial run with 4 models per motif (about 15 minutes on 2 cores)
+    python run_all.py            # all experiments at full size (estimated 2-3 hours on 2 cores)
+
+The last two commands stop if `res/` contains result files, so that stored results cannot hide an error. Move the folder first. Number of processes: `JOBS=4 python run_all.py`.
+
+## Source of the tables and figures
+| Article | Experiment | Result file | Computed by |
+|---|---|---|---|
+| Tables 2, 3, 5 | run.py main | main.csv | figures.py, analyze.py, rev2b_stats.py |
+| Table 4 | extra2.py hide, extra3.py hide3 | hide.csv, hide3.csv | rev2b_stats.py, rev3_stats.py |
+| Table 6 | extra.py coll | coll.csv | rev2b_stats.py |
+| Table 7, Fig. 2 | extra2.py dcheck | dcheck.csv, direct_total.csv | rev2b_stats.py, figures.py |
+| Table 8 | extra.py sign | sign.csv | extra_stats.py |
+| Table 9, Fig. 3 | edge_errors.py, extra.py multi | edge_errors.csv, multi.csv, fig3.csv | rev3_stats.py, extra_stats.py, figures.py |
+| Table 10, Fig. 4 | run.py main | main.csv | analyze.py, figures.py |
+| Table 11 | errtypes.py | errtypes.csv | restats.py |
+| Table 12 | sachs.py | sachs.csv | rev3_stats.py |
+| Fig. 1 | - | - | fig_design.py |
+| Fig. 5 | run.py n, sigma, alpha | n.csv, sigma.csv, alpha.csv | analyze.py |
+
+`rev6_stats.py` computes the two parts of the TV distance, the ratio of the distances to total and direct effects, and the gains and losses of GES.
+`Graf_hatasi_deneyi.ipynb` is a commented Colab version of the single-edge experiment (in Turkish). `edge_errors.py` runs the same code at full size.
+
+## Comparison with gCastle
+`exp/check_notears.py` compares our `notears()` with the `Notears` class of gCastle 1.0.4. It needs PyTorch and is therefore not part of `run_all.py`.
+
+    pip install gcastle==1.0.4 torch==2.16.0
+    python exp/check_notears.py
+
+36 data sets (first six linear SCMs of each motif, first seed): 32 identical graphs, 0.33 differing edges on average, at most 4. Records: `res/check_notears.csv`.
+
+## Notes on the result files
+- Result files above 1 MB are stored as `.csv.gz`. `python run_all.py --stats` unpacks them automatically.
+- `empty` is true if a method found no effect at all. The TV distance is then set to 1 by convention. A TV distance of 1 can also occur for a nonzero attribution.
+- `members` lists the DAGs used for PC and GES. The complete list for all settings is in `ext.csv`. In the other files it is filled only for rows that were computed with the final version of the code.
+- After the last correction of the graph enumeration, the main experiment with n = 1000 was run again completely. For the other settings, only the affected data sets were recomputed.
+- Undirected edges are enumerated completely up to 15, which covers all experiments of the article. For larger graphs the code samples orientations.
