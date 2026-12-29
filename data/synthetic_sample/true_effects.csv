@@ -1,0 +1,61 @@
+file,motif,scm,seed,linear,feature,total_effect,direct_effect,true_edges
+direct_scm00_seed0.csv,direct,0,0,True,X1,0.279747,0.279747,X1->Y X2->Y X3->Y X4->Y
+direct_scm00_seed0.csv,direct,0,0,True,X2,0.196285,0.196285,X1->Y X2->Y X3->Y X4->Y
+direct_scm00_seed0.csv,direct,0,0,True,X3,0.477164,0.477164,X1->Y X2->Y X3->Y X4->Y
+direct_scm00_seed0.csv,direct,0,0,True,X4,0.513412,0.513412,X1->Y X2->Y X3->Y X4->Y
+direct_scm00_seed0.csv,direct,0,0,True,N,0.0,0.0,X1->Y X2->Y X3->Y X4->Y
+direct_scm01_seed0.csv,direct,1,0,False,X1,0.181444,0.181444,X1->Y X2->Y X3->Y X4->Y
+direct_scm01_seed0.csv,direct,1,0,False,X2,0.677759,0.677759,X1->Y X2->Y X3->Y X4->Y
+direct_scm01_seed0.csv,direct,1,0,False,X3,0.260324,0.260324,X1->Y X2->Y X3->Y X4->Y
+direct_scm01_seed0.csv,direct,1,0,False,X4,0.347987,0.347987,X1->Y X2->Y X3->Y X4->Y
+direct_scm01_seed0.csv,direct,1,0,False,N,0.0,0.0,X1->Y X2->Y X3->Y X4->Y
+confounding_scm00_seed0.csv,confounding,0,0,True,C,0.013937,0.306173,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm00_seed0.csv,confounding,0,0,True,X1,0.431292,0.431292,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm00_seed0.csv,confounding,0,0,True,X2,0.0,0.0,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm00_seed0.csv,confounding,0,0,True,X3,0.273802,0.273802,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm00_seed0.csv,confounding,0,0,True,N,0.0,0.0,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm01_seed0.csv,confounding,1,0,False,C,0.216534,0.315575,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm01_seed0.csv,confounding,1,0,False,X1,0.328289,0.328289,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm01_seed0.csv,confounding,1,0,False,X2,0.0,0.0,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm01_seed0.csv,confounding,1,0,False,X3,0.335167,0.335167,C->X1 C->X2 C->Y X1->Y X3->Y
+confounding_scm01_seed0.csv,confounding,1,0,False,N,0.0,0.0,C->X1 C->X2 C->Y X1->Y X3->Y
+latent_scm00_seed0.csv,latent,0,0,True,X1,0.378331,0.378331,X1->Y X3->Y X4->Y
+latent_scm00_seed0.csv,latent,0,0,True,X2,0.0,0.0,X1->Y X3->Y X4->Y
+latent_scm00_seed0.csv,latent,0,0,True,X3,0.427419,0.427419,X1->Y X3->Y X4->Y
+latent_scm00_seed0.csv,latent,0,0,True,X4,0.47686,0.47686,X1->Y X3->Y X4->Y
+latent_scm00_seed0.csv,latent,0,0,True,N,0.0,0.0,X1->Y X3->Y X4->Y
+latent_scm01_seed0.csv,latent,1,0,False,X1,0.28656,0.28656,X1->Y X3->Y X4->Y
+latent_scm01_seed0.csv,latent,1,0,False,X2,0.0,0.0,X1->Y X3->Y X4->Y
+latent_scm01_seed0.csv,latent,1,0,False,X3,0.430711,0.430711,X1->Y X3->Y X4->Y
+latent_scm01_seed0.csv,latent,1,0,False,X4,0.320132,0.320132,X1->Y X3->Y X4->Y
+latent_scm01_seed0.csv,latent,1,0,False,N,0.0,0.0,X1->Y X3->Y X4->Y
+mediation_scm00_seed0.csv,mediation,0,0,True,X1,0.51688,0.28257,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm00_seed0.csv,mediation,0,0,True,M1,0.29007,0.29007,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm00_seed0.csv,mediation,0,0,True,X2,0.33054,0.0,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm00_seed0.csv,mediation,0,0,True,M2,0.432139,0.432139,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm00_seed0.csv,mediation,0,0,True,N,0.0,0.0,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm01_seed0.csv,mediation,1,0,False,X1,0.563125,0.288802,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm01_seed0.csv,mediation,1,0,False,M1,0.315671,0.315671,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm01_seed0.csv,mediation,1,0,False,X2,0.219842,0.0,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm01_seed0.csv,mediation,1,0,False,M2,0.280111,0.280111,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+mediation_scm01_seed0.csv,mediation,1,0,False,N,0.0,0.0,X1->M1 X1->Y M1->Y X2->M2 M2->Y
+collider_scm00_seed0.csv,collider,0,0,True,X1,0.317452,0.317452,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm00_seed0.csv,collider,0,0,True,X2,0.398216,0.398216,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm00_seed0.csv,collider,0,0,True,K,0.0,0.0,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm00_seed0.csv,collider,0,0,True,L,0.0,0.0,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm00_seed0.csv,collider,0,0,True,N,0.0,0.0,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm01_seed0.csv,collider,1,0,False,X1,0.306765,0.306765,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm01_seed0.csv,collider,1,0,False,X2,0.635766,0.635766,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm01_seed0.csv,collider,1,0,False,K,0.0,0.0,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm01_seed0.csv,collider,1,0,False,L,0.0,0.0,X1->Y X1->K X1->L Y->K X2->Y X2->L
+collider_scm01_seed0.csv,collider,1,0,False,N,0.0,0.0,X1->Y X1->K X1->L Y->K X2->Y X2->L
+mixed_scm00_seed0.csv,mixed,0,0,True,X1,0.434845,0.61104,X1->X5 X1->X3 X1->Y X3->Y X4->X3 X4->X2
+mixed_scm00_seed0.csv,mixed,0,0,True,X2,0.0,0.0,X1->X5 X1->X3 X1->Y X3->Y X4->X3 X4->X2
+mixed_scm00_seed0.csv,mixed,0,0,True,X3,0.436274,0.436274,X1->X5 X1->X3 X1->Y X3->Y X4->X3 X4->X2
+mixed_scm00_seed0.csv,mixed,0,0,True,X4,0.319438,0.0,X1->X5 X1->X3 X1->Y X3->Y X4->X3 X4->X2
+mixed_scm00_seed0.csv,mixed,0,0,True,X5,0.0,0.0,X1->X5 X1->X3 X1->Y X3->Y X4->X3 X4->X2
+mixed_scm01_seed0.csv,mixed,1,0,False,X1,0.49296,0.49296,X4->X3 X1->X3 X1->Y X2->X5 X2->Y X5->Y
+mixed_scm01_seed0.csv,mixed,1,0,False,X2,0.09441,0.260385,X4->X3 X1->X3 X1->Y X2->X5 X2->Y X5->Y
+mixed_scm01_seed0.csv,mixed,1,0,False,X3,0.0,0.0,X4->X3 X1->X3 X1->Y X2->X5 X2->Y X5->Y
+mixed_scm01_seed0.csv,mixed,1,0,False,X4,0.0,0.0,X4->X3 X1->X3 X1->Y X2->X5 X2->Y X5->Y
+mixed_scm01_seed0.csv,mixed,1,0,False,X5,0.4044,0.4044,X4->X3 X1->X3 X1->Y X2->X5 X2->Y X5->Y
