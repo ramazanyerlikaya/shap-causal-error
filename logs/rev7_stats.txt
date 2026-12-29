@@ -1,0 +1,295 @@
+== MAE and regret by motif
+mae
+motif        direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                             
+GCM-GES       0.016        0.091   0.076      0.100     0.062  0.111  0.076   0.079
+GCM-LiNGAM    0.075        0.093   0.096      0.096     0.100  0.114  0.096   0.095
+GCM-NOTEARS   0.268        0.188   0.200      0.237     0.187  0.168  0.208   0.212
+GCM-PC        0.023        0.098   0.087      0.095     0.142  0.118  0.094   0.084
+GCM-true      0.016        0.015   0.046      0.018     0.009  0.014  0.020   0.022
+SHAP-cond     0.027        0.086   0.084      0.095     0.145  0.130  0.095   0.085
+SHAP-int      0.024        0.077   0.077      0.102     0.143  0.122  0.091   0.080
+GCM-GES minus SHAP [('direct', -0.008, [-0.01, -0.006], 'Holm 5.4e-10'), ('confounding', 0.015, [0.002, 0.027], 'Holm 0.44'), ('latent', -0.001, [-0.006, 0.004], 'Holm 0.83'), ('mediation', -0.002, [-0.013, 0.01], 'Holm 0.56'), ('collider', -0.081, [-0.104, -0.058], 'Holm 2.7e-07'), ('mixed', -0.011, [-0.031, 0.008], 'Holm 0.56')] without collider (-0.001, [-0.007, 0.004], 'p=0.026', 'n=250')
+GCM-PC minus SHAP [('direct', -0.001, [-0.005, 0.004], 'Holm 0.71'), ('confounding', 0.021, [0.009, 0.034], 'Holm 0.054'), ('latent', 0.01, [0.003, 0.016], 'Holm 0.049'), ('mediation', -0.007, [-0.017, 0.004], 'Holm 0.47'), ('collider', -0.002, [-0.022, 0.018], 'Holm 1'), ('mixed', -0.004, [-0.024, 0.017], 'Holm 1')] without collider (0.004, [-0.002, 0.009], 'p=0.51', 'n=250')
+regret
+motif        direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                             
+GCM-GES       0.008        0.104   0.055      0.109     0.173  0.163  0.102   0.088
+GCM-LiNGAM    0.100        0.218   0.117      0.183     0.250  0.247  0.186   0.173
+GCM-NOTEARS   0.726        0.442   0.571      0.512     0.546  0.419  0.536   0.534
+GCM-PC        0.011        0.104   0.063      0.075     0.475  0.200  0.155   0.091
+GCM-true      0.010        0.009   0.066      0.004     0.006  0.004  0.017   0.019
+SHAP-cond     0.004        0.130   0.048      0.065     0.358  0.133  0.123   0.076
+SHAP-int      0.008        0.108   0.043      0.070     0.334  0.142  0.117   0.074
+GCM-GES minus SHAP [('direct', 0.0, [-0.005, 0.005], 'Holm 1'), ('confounding', -0.004, [-0.047, 0.038], 'Holm 1'), ('latent', 0.011, [-0.005, 0.034], 'Holm 1'), ('mediation', 0.039, [-0.005, 0.084], 'Holm 0.61'), ('collider', -0.16, [-0.277, -0.046], 'Holm 0.089'), ('mixed', 0.021, [-0.047, 0.093], 'Holm 1')] without collider (0.013, [-0.005, 0.033], 'p=0.47', 'n=250')
+GCM-PC minus SHAP [('direct', 0.004, [-0.003, 0.011], 'Holm 1'), ('confounding', -0.003, [-0.052, 0.046], 'Holm 1'), ('latent', 0.02, [-0.002, 0.046], 'Holm 1'), ('mediation', 0.005, [-0.03, 0.041], 'Holm 1'), ('collider', 0.141, [0.02, 0.255], 'Holm 0.091'), ('mixed', 0.058, [-0.02, 0.14], 'Holm 1')] without collider (0.017, [-0.004, 0.037], 'p=0.22', 'n=250')
+== linear and nonlinear SCMs
+                tv           shd          prop       
+nonlinear        0      1      0      1      0      1
+method                                               
+CausalSV     0.180  0.176    NaN    NaN    NaN    NaN
+Corr         0.229  0.243    NaN    NaN    NaN    NaN
+GCM-GES      0.196  0.220  2.189  2.756  0.284  0.329
+GCM-LiNGAM   0.222  0.432  2.209  3.813  0.262  0.564
+GCM-NOTEARS  0.783  0.762  5.296  4.291  0.925  0.893
+GCM-PC       0.277  0.292  2.478  3.107  0.397  0.425
+GCM-true     0.041  0.041    NaN    NaN    NaN    NaN
+SHAP-cond    0.218  0.222    NaN    NaN    NaN    NaN
+SHAP-int     0.224  0.213    NaN    NaN    NaN    NaN
+GCM-PC linear minus SHAP (0.053, [0.021, 0.086], 'p=0.086', 'n=150') wins 0.547
+GCM-PC nonlinear minus SHAP (0.079, [0.044, 0.114], 'p=0.00013', 'n=150') wins 0.482
+GCM-GES linear minus SHAP (-0.028, [-0.064, 0.009], 'p=0.015', 'n=150') wins 0.66
+GCM-GES nonlinear minus SHAP (0.007, [-0.025, 0.041], 'p=0.48', 'n=150') wins 0.62
+GCM-LiNGAM linear minus SHAP (-0.002, [-0.048, 0.044], 'p=0.44', 'n=150') wins 0.664
+GCM-LiNGAM nonlinear minus SHAP (0.219, [0.162, 0.273], 'p=3.3e-10', 'n=150') wins 0.36
+GCM-NOTEARS linear minus SHAP (0.559, [0.503, 0.613], 'p=1.2e-24', 'n=150') wins 0.076
+GCM-NOTEARS nonlinear minus SHAP (0.549, [0.495, 0.602], 'p=1.7e-24', 'n=150') wins 0.111
+GCM-PC SHD linear against nonlinear (unpaired) p=0.004
+GCM-GES SHD linear against nonlinear (unpaired) p=0.0025
+== regression without the TV=1 convention
+all 3600 at ceiling 0.168 R2 types 0.812 R2 SHD 0.738 {'missing': (np.float64(0.179), 0.149, 0.209), 'extra': (np.float64(0.015), 0.003, 0.027), 'reversed': (np.float64(0.222), 0.208, 0.235), 'undirected': (np.float64(0.133), 0.116, 0.149)} at_y 0.105 [0.086, 0.124]
+nonzero effects 2995 at ceiling 0.0 R2 types 0.782 R2 SHD 0.704 {'missing': (np.float64(0.172), 0.124, 0.219), 'extra': (np.float64(0.013), -0.005, 0.032), 'reversed': (np.float64(0.245), 0.223, 0.266), 'undirected': (np.float64(0.131), 0.112, 0.15)} at_y 0.112 [0.089, 0.135]
+without NOTEARS 2700 at ceiling 0.057 R2 types 0.793 R2 SHD 0.717 {'missing': (np.float64(0.174), 0.136, 0.212), 'extra': (np.float64(0.025), 0.01, 0.041), 'reversed': (np.float64(0.217), 0.199, 0.235), 'undirected': (np.float64(0.124), 0.107, 0.142)} at_y 0.115 [0.092, 0.138]
+without NOTEARS, nonzero 2546 at ceiling 0.0 R2 types 0.783 R2 SHD 0.696 {'missing': (np.float64(0.173), 0.128, 0.217), 'extra': (np.float64(0.017), -0.0, 0.035), 'reversed': (np.float64(0.239), 0.214, 0.265), 'undirected': (np.float64(0.124), 0.106, 0.142)} at_y 0.111 [0.085, 0.137]
+== wins and TV by SHD without zero vectors, three sample sizes
+     tv all  tv nonzero  tv no NOTEARS  wins all  wins nonzero  wins no NOTEARS  share zero
+b                                                                                          
+0.0   0.025       0.025          0.025     0.921         0.921            0.919       0.000
+1.0   0.089       0.087          0.087     0.876         0.877            0.877       0.002
+2.0   0.185       0.183          0.167     0.625         0.627            0.651       0.002
+3.0   0.343       0.305          0.264     0.386         0.408            0.473       0.054
+4.0   0.588       0.432          0.444     0.158         0.218            0.247       0.276
+5.0   0.696       0.524          0.536     0.117         0.183            0.173       0.361
+6.0   0.776       0.626          0.689     0.076         0.126            0.104       0.399
+== added edges by motif
+direct {'tv_dogru': 0.0258, 'tv': 0.0313} (0.0054, [0.0042, 0.0066], 'p=2.5e-10', 'n=50')
+confounding {'tv_dogru': 0.0289, 'tv': 0.0403} (0.0114, [0.0101, 0.0126], 'p=1.8e-15', 'n=50')
+latent {'tv_dogru': 0.1232, 'tv': 0.1325} (0.0093, [0.0071, 0.0114], 'p=4.3e-10', 'n=50')
+mediation {'tv_dogru': 0.0276, 'tv': 0.0347} (0.0072, [0.0062, 0.0082], 'p=1.2e-14', 'n=50')
+collider {'tv_dogru': 0.0184, 'tv': 0.0308} (0.0124, [0.0116, 0.0132], 'p=1.8e-15', 'n=50')
+mixed {'tv_dogru': 0.0236, 'tv': 0.038} (0.0144, [0.0116, 0.0175], 'p=1.5e-09', 'n=50')
+== protein data, top-1 on nonzero fits
+               top1   even  fits
+method                          
+Corr          0.567  0.410    30
+GCM-GES       0.296  0.381    27
+GCM-LiNGAM    0.467  0.410    30
+GCM-NOTEARS   0.393  0.411    28
+GCM-PC        0.458  0.379    24
+SHAP-cond     0.567  0.410    30
+SHAP-int      0.533  0.410    30
+SHAP-int-100  0.567  0.410    30
+nonzero for all
+               top1   even  fits
+method                          
+Corr          0.714  0.362    21
+GCM-GES       0.286  0.362    21
+GCM-LiNGAM    0.476  0.362    21
+GCM-NOTEARS   0.476  0.362    21
+GCM-PC        0.524  0.362    21
+SHAP-cond     0.714  0.362    21
+SHAP-int      0.667  0.362    21
+SHAP-int-100  0.714  0.362    21
+== unperturbed cells
+                       shd          f1        edges      
+                      mean   std  mean   std   mean   std
+cells       method                                       
+pooled      GES      29.33  1.15  0.22  0.08  27.00  1.00
+            LiNGAM   26.67  1.53  0.37  0.03  30.33  3.21
+            NOTEARS  19.67  0.58  0.22  0.04  12.00  1.00
+            PC       23.00  1.73  0.24  0.06  15.33  0.58
+unperturbed GES      19.00  0.00  0.19  0.06   6.33  0.58
+            LiNGAM   18.00  0.00  0.08  0.00   6.00  0.00
+            NOTEARS  16.33  0.58  0.23  0.05   5.00  0.00
+            PC       18.67  0.58  0.14  0.02   6.33  0.58
+                          false          top1         empty       
+                           mean    std   mean    std   mean    std
+cells       method                                                
+pooled      Corr          0.631  0.003  0.533  0.058  0.000  0.000
+            GCM-GES       0.730  0.127  0.300  0.100  0.133  0.058
+            GCM-LiNGAM    0.560  0.041  0.600  0.100  0.000  0.000
+            GCM-NOTEARS   0.683  0.146  0.300  0.100  0.033  0.058
+            GCM-PC        0.604  0.077  0.333  0.058  0.167  0.058
+            SHAP-cond     0.552  0.006  0.533  0.058  0.000  0.000
+            SHAP-int      0.580  0.024  0.500  0.000  0.000  0.000
+            SHAP-int-100  0.581  0.027  0.500  0.000  0.000  0.000
+unperturbed Corr          0.500  0.004  0.600  0.000  0.000  0.000
+            GCM-GES       0.444  0.053  0.467  0.153  0.133  0.153
+            GCM-LiNGAM    0.750  0.000  0.100  0.000  0.600  0.000
+            GCM-NOTEARS   0.207  0.116  0.367  0.058  0.500  0.000
+            GCM-PC        0.525  0.047  0.267  0.058  0.333  0.058
+            SHAP-cond     0.539  0.008  0.600  0.000  0.000  0.000
+            SHAP-int      0.547  0.006  0.600  0.000  0.000  0.000
+            SHAP-int-100  0.552  0.004  0.600  0.000  0.000  0.000
+zero fits cells         pooled  unperturbed
+method                           
+Corr             0.0          0.0
+GCM-GES          4.0          4.0
+GCM-LiNGAM       0.0         18.0
+GCM-NOTEARS      1.0         15.0
+GCM-PC           5.0         10.0
+SHAP-cond        0.0          0.0
+SHAP-int         0.0          0.0
+SHAP-int-100     0.0          0.0
+R2 {'pooled': 0.655, 'unperturbed': 0.387}
+even split 0.5900000000000001
+== hidden confounder, regret on the eight shared actions
+reproduces hide3 0.9499931436604578
+regret_common {'GCM-true': 0.107, 'SHAP-int': 0.074} GCM minus SHAP (0.033, [0.006, 0.061], 'p=0.031', 'n=50')
+regret_all {'GCM-true': 0.225, 'SHAP-int': 0.192} GCM minus SHAP (0.033, [0.006, 0.061], 'p=0.031', 'n=50')
+chosen feature {'GCM-true': {'pick_X1': 0.58, 'pick_X2': 0.0, 'pick_X3': 0.42, 'pick_N': 0.0}, 'SHAP-int': {'pick_X1': 0.62, 'pick_X2': 0.053, 'pick_X3': 0.327, 'pick_N': 0.0}}
+          abs_X1  wrong_X1  over_X1  abs_X3  wrong_X3  abs_X2
+method                                                       
+GCM-true   0.801     0.107   -0.152   0.112       0.0   0.000
+SHAP-int   0.567     0.033   -0.145   0.067       0.0   0.493
+abs_X1 GCM minus SHAP (0.233, [0.198, 0.271], 'p=1.8e-15', 'n=50')
+wrong_X1 GCM minus SHAP (0.073, [0.02, 0.14], 'p=0.027', 'n=50')
+over_X1 GCM minus SHAP (-0.007, [-0.075, 0.062], 'p=0.96', 'n=50')
+abs_X3 GCM minus SHAP (0.046, [0.032, 0.06], 'p=7.2e-08', 'n=50')
+GCM-true picks X1 87 mean regret 0.08 share of total regret 0.479
+GCM-true picks X2 0 mean regret nan share of total regret 0.0
+GCM-true picks X3 63 mean regret 0.12 share of total regret 0.521
+SHAP-int picks X1 93 mean regret 0.028 share of total regret 0.233
+SHAP-int picks X2 8 mean regret 0.546 share of total regret 0.393
+SHAP-int picks X3 49 mean regret 0.085 share of total regret 0.374
+data sets: GCM worse 18 SHAP worse 3 equal 129
+regret when the sign of X1 is wrong / right {'GCM-true': (np.float64(0.368), np.float64(0.064), 16), 'SHAP-int': (np.float64(0.362), np.float64(0.064), 5)}
+== additive predictor and Shapley-based causal baselines
+tv
+motif               direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                                    
+Causal Shapley       0.052        0.148   0.186      0.108     0.339  0.235  0.178   0.146
+CausalSV             0.052        0.148   0.186      0.108     0.339  0.235  0.178   0.146
+GCM-true             0.026        0.029   0.123      0.028     0.018  0.023  0.041   0.046
+SHAP-cond            0.048        0.190   0.204      0.141     0.437  0.301  0.220   0.177
+SHAP-cond additive   0.041        0.183   0.197      0.136     0.424  0.289  0.212   0.169
+SHAP-int             0.041        0.181   0.181      0.201     0.415  0.293  0.219   0.179
+SHAP-int additive    0.037        0.164   0.171      0.209     0.386  0.288  0.209   0.174
+do-Shapley           0.048        0.119   0.146      0.104     0.095  0.135  0.108   0.110
+d_tv
+motif               direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                                    
+Causal Shapley       0.052        0.150   0.186      0.198     0.339  0.342  0.211   0.186
+CausalSV             0.052        0.150   0.186      0.198     0.339  0.342  0.211   0.186
+GCM-true             0.026        0.136   0.123      0.217     0.018  0.259  0.130   0.152
+SHAP-cond            0.048        0.194   0.204      0.192     0.437  0.395  0.245   0.206
+SHAP-cond additive   0.041        0.187   0.197      0.184     0.424  0.383  0.236   0.198
+SHAP-int             0.041        0.086   0.181      0.081     0.415  0.282  0.181   0.134
+SHAP-int additive    0.037        0.056   0.171      0.059     0.386  0.230  0.157   0.111
+do-Shapley           0.048        0.121   0.146      0.177     0.095  0.228  0.136   0.144
+motif               direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                                    
+Causal Shapley       0.029        0.069   0.081      0.083     0.106  0.102  0.078   0.073
+SHAP-cond additive   0.024        0.083   0.080      0.094     0.141  0.128  0.092   0.082
+SHAP-int additive    0.022        0.068   0.071      0.104     0.131  0.113  0.085   0.076
+do-Shapley           0.028        0.059   0.061      0.083     0.030  0.073  0.056   0.061
+Causal Shapley MAE, main 0.0784
+r2 additive 0.69 boosting 0.667
+SHAP-int additive minus SHAP-int (-0.009, [-0.012, -0.006], 'p=6.6e-12', 'n=300') [('direct', -0.004, [-0.007, -0.001], '0.004'), ('confounding', -0.017, [-0.021, -0.012], '8.8e-08'), ('latent', -0.01, [-0.012, -0.007], '6.5e-09'), ('mediation', 0.009, [0.005, 0.013], '9.4e-05'), ('collider', -0.029, [-0.039, -0.02], '9e-08'), ('mixed', -0.005, [-0.016, 0.005], '0.33')]
+SHAP-int additive minus GCM-true (0.168, [0.15, 0.186], 'p=5.4e-49', 'n=300') [('direct', 0.011, [0.007, 0.016], '2.5e-07'), ('confounding', 0.135, [0.119, 0.15], '1.1e-14'), ('latent', 0.048, [0.034, 0.063], '2e-09'), ('mediation', 0.182, [0.167, 0.197], '1.1e-14'), ('collider', 0.367, [0.32, 0.416], '1.1e-14'), ('mixed', 0.264, [0.221, 0.308], '1.1e-14')]
+do-Shapley minus GCM-true (0.067, [0.061, 0.072], 'p=8.6e-51', 'n=300') [('direct', 0.022, [0.018, 0.026], '1.1e-14'), ('confounding', 0.09, [0.079, 0.102], '1.1e-14'), ('latent', 0.023, [0.019, 0.028], '2e-13'), ('mediation', 0.076, [0.065, 0.087], '1.1e-14'), ('collider', 0.077, [0.074, 0.08], '1.1e-14'), ('mixed', 0.112, [0.096, 0.129], '1.1e-14')]
+do-Shapley minus Causal Shapley (-0.07, [-0.082, -0.058], 'p=1.8e-38', 'n=300') [('direct', -0.004, [-0.007, -0.001], '0.01'), ('confounding', -0.03, [-0.035, -0.025], '1.1e-14'), ('latent', -0.039, [-0.054, -0.027], '6.2e-08'), ('mediation', -0.004, [-0.008, -0.001], '0.011'), ('collider', -0.244, [-0.273, -0.215], '1.1e-14'), ('mixed', -0.1, [-0.132, -0.071], '7.1e-11')]
+SHAP-int minus do-Shapley (0.111, [0.095, 0.127], 'p=6.6e-41', 'n=300') [('direct', -0.006, [-0.01, -0.003], '0.0001'), ('confounding', 0.062, [0.05, 0.072], '1.2e-10'), ('latent', 0.034, [0.021, 0.049], '4.6e-07'), ('mediation', 0.097, [0.082, 0.113], '1.8e-14'), ('collider', 0.32, [0.272, 0.368], '1.1e-14'), ('mixed', 0.157, [0.12, 0.197], '2.3e-13')]
+== one wrong edge, other estimators
+kind            Added  None  Removed  Reversed
+method                                        
+Causal Shapley   2700   900     2700      2700
+GCM              2700   900     2700      2700
+do-Shapley       2700   900     2700      2700
+GCM None TV 0.041 [0.036, 0.047] increase (0.0, [0.0, 0.0], 'zero', 'n=300') minus SHAP (-0.177, [-0.196, -0.159], 'p=5.2e-50', 'n=300') wins 0.959 zero 0.0
+GCM Added TV 0.051 [0.046, 0.056] increase (0.01, [0.009, 0.011], 'p=3.6e-42', 'n=300') minus SHAP (-0.167, [-0.186, -0.149], 'p=1.2e-49', 'n=300') wins 0.924 zero 0.0
+GCM Removed TV 0.244 [0.236, 0.253] increase (0.203, [0.196, 0.21], 'p=6.1e-51', 'n=300') minus SHAP (0.026, [0.005, 0.046], 'p=3.4e-05', 'n=300') wins 0.417 zero 0.01
+GCM Reversed TV 0.293 [0.286, 0.3] increase (0.252, [0.245, 0.259], 'p=6.1e-51', 'n=300') minus SHAP (0.075, [0.059, 0.09], 'p=4.5e-20', 'n=300') wins 0.32 zero 0.01
+do-Shapley None TV 0.108 [0.102, 0.114] increase (0.0, [0.0, 0.0], 'zero', 'n=300') minus SHAP (-0.111, [-0.127, -0.095], 'p=6.6e-41', 'n=300') wins 0.848 zero 0.0
+do-Shapley Added TV 0.109 [0.103, 0.115] increase (0.001, [0.001, 0.001], 'p=2.7e-11', 'n=300') minus SHAP (-0.11, [-0.126, -0.094], 'p=9.7e-41', 'n=300') wins 0.846 zero 0.0
+do-Shapley Removed TV 0.257 [0.25, 0.265] increase (0.149, [0.143, 0.155], 'p=6.1e-51', 'n=300') minus SHAP (0.038, [0.02, 0.056], 'p=1.2e-09', 'n=300') wins 0.393 zero 0.01
+do-Shapley Reversed TV 0.279 [0.271, 0.286] increase (0.171, [0.165, 0.177], 'p=6.1e-51', 'n=300') minus SHAP (0.06, [0.045, 0.075], 'p=1e-17', 'n=300') wins 0.334 zero 0.01
+Causal Shapley None TV 0.178 [0.165, 0.191] increase (0.0, [0.0, 0.0], 'zero', 'n=300') minus SHAP (-0.041, [-0.048, -0.033], 'p=1.9e-18', 'n=300') wins 0.642 zero 0.0
+Causal Shapley Added TV 0.178 [0.165, 0.191] increase (0.0, [-0.0, 0.0], 'p=0.98', 'n=300') minus SHAP (-0.04, [-0.048, -0.033], 'p=2.2e-18', 'n=300') wins 0.642 zero 0.0
+Causal Shapley Removed TV 0.187 [0.174, 0.201] increase (0.009, [0.008, 0.011], 'p=3.2e-34', 'n=300') minus SHAP (-0.031, [-0.038, -0.025], 'p=9.4e-15', 'n=300') wins 0.589 zero 0.0
+Causal Shapley Reversed TV 0.198 [0.184, 0.211] increase (0.02, [0.017, 0.022], 'p=2e-37', 'n=300') minus SHAP (-0.021, [-0.027, -0.015], 'p=4.9e-06', 'n=300') wins 0.546 zero 0.0
+motif                    direct  confounding  latent  mediation  collider  mixed
+method         kind                                                             
+Causal Shapley Added      0.052        0.149   0.186      0.108     0.339  0.235
+               None       0.052        0.148   0.186      0.108     0.339  0.235
+               Removed    0.052        0.157   0.186      0.127     0.356  0.246
+               Reversed   0.054        0.175   0.182      0.144     0.366  0.263
+GCM            Added      0.032        0.040   0.131      0.035     0.032  0.038
+               None       0.026        0.029   0.123      0.028     0.018  0.023
+               Removed    0.251        0.221   0.349      0.242     0.187  0.215
+               Reversed   0.248        0.266   0.349      0.269     0.338  0.290
+do-Shapley     Added      0.048        0.120   0.148      0.104     0.097  0.136
+               None       0.048        0.119   0.146      0.104     0.095  0.135
+               Removed    0.227        0.247   0.328      0.249     0.224  0.268
+               Reversed   0.223        0.250   0.328      0.258     0.312  0.302
+at_y                     False  True 
+method         kind                  
+Causal Shapley Removed   0.231  0.183
+               Reversed  0.257  0.184
+GCM            Removed   0.086  0.343
+               Reversed  0.181  0.388
+do-Shapley     Removed   0.143  0.337
+               Reversed  0.180  0.363
+== added edge on top of another error
+16200 graphs, reach Y 0.463
+all Removed 8100 {'tv_base': 0.2401, 'tv': 0.239} change (-0.0011, [-0.0022, 0.0001], 'p=0.0074', 'n=300') same edge on the true graph (0.0104, [0.0095, 0.0113], 'p=7.7e-48', 'n=300') difference (-0.012, [-0.0131, -0.011], 'p=1.3e-47', 'n=300') share worse by >0.05 0.039 better by >0.05 0.059
+   by motif {'direct': -0.008, 'confounding': 0.004, 'latent': -0.004, 'mediation': -0.006, 'collider': 0.006, 'mixed': 0.002}
+   elsewhere 2604 (0.0092, [0.0078, 0.0106], 'p=4.3e-24', 'n=200')
+   first error touches Y 5496 (-0.008, [-0.0111, -0.0054], 'p=1.8e-18', 'n=299')
+all Reversed 8100 {'tv_base': 0.2943, 'tv': 0.2958} change (0.0015, [0.0007, 0.0024], 'p=2.7e-06', 'n=300') same edge on the true graph (0.0106, [0.0097, 0.0114], 'p=1.7e-48', 'n=300') difference (-0.0093, [-0.0104, -0.0083], 'p=1.3e-42', 'n=300') share worse by >0.05 0.026 better by >0.05 0.017
+   by motif {'direct': 0.0, 'confounding': 0.004, 'latent': 0.002, 'mediation': -0.006, 'collider': 0.009, 'mixed': -0.001}
+   elsewhere 2784 (0.0072, [0.0056, 0.0087], 'p=2.9e-16', 'n=200')
+   first error touches Y 5316 (-0.0035, [-0.0055, -0.0018], 'p=0.82', 'n=300')
+reaches Y Removed 3846 {'tv_base': 0.2156, 'tv': 0.2158} change (0.0001, [-0.0026, 0.0031], 'p=0.049', 'n=299') same edge on the true graph (0.0217, [0.0197, 0.024], 'p=3.2e-48', 'n=299') difference (-0.0233, [-0.0256, -0.0212], 'p=9.1e-47', 'n=299') share worse by >0.05 0.081 better by >0.05 0.124
+   by motif {'direct': -0.013, 'confounding': 0.007, 'latent': -0.011, 'mediation': -0.01, 'collider': 0.02, 'mixed': 0.008}
+   elsewhere 1267 (0.0217, [0.0184, 0.0253], 'p=2e-25', 'n=198')
+   first error touches Y 2579 (-0.0179, [-0.0247, -0.0117], 'p=3.9e-16', 'n=290')
+reaches Y Reversed 3658 {'tv_base': 0.2634, 'tv': 0.2688} change (0.0054, [0.0033, 0.0074], 'p=1.1e-07', 'n=300') same edge on the true graph (0.0215, [0.0196, 0.0235], 'p=2.5e-48', 'n=300') difference (-0.0167, [-0.0189, -0.0146], 'p=2.6e-38', 'n=300') share worse by >0.05 0.058 better by >0.05 0.037
+   by motif {'direct': 0.0, 'confounding': 0.008, 'latent': 0.007, 'mediation': -0.011, 'collider': 0.027, 'mixed': 0.001}
+   elsewhere 1569 (0.0146, [0.0117, 0.0174], 'p=3.9e-17', 'n=198')
+   first error touches Y 2089 (-0.0119, [-0.0193, -0.0054], 'p=1', 'n=293')
+== product term
+with product 0.95 R2 0.721 0.595
+motif             direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                                  
+GCM-GES            0.032        0.270   0.203      0.216     0.309  0.348  0.230   0.214
+GCM-PC             0.057        0.281   0.253      0.192     0.595  0.436  0.302   0.244
+GCM-true           0.031        0.039   0.122      0.033     0.026  0.024  0.046   0.050
+GCM-true boosted   0.028        0.038   0.121      0.035     0.025  0.031  0.046   0.050
+SHAP-cond          0.056        0.196   0.203      0.139     0.459  0.280  0.222   0.175
+SHAP-int           0.046        0.166   0.178      0.194     0.423  0.281  0.215   0.173
+motif             direct  confounding  latent  mediation  collider  mixed    all  nocoll
+method                                                                                  
+GCM-GES            0.018        0.078   0.070      0.090     0.073  0.106  0.073   0.073
+GCM-PC             0.024        0.084   0.081      0.084     0.127  0.122  0.087   0.079
+GCM-true           0.017        0.017   0.043      0.019     0.010  0.014  0.020   0.022
+GCM-true boosted   0.016        0.016   0.043      0.020     0.011  0.015  0.020   0.022
+SHAP-cond          0.029        0.080   0.080      0.079     0.133  0.114  0.086   0.077
+SHAP-int           0.025        0.068   0.072      0.089     0.130  0.108  0.082   0.072
+SCMs with product 285
+only these, tv {'GCM-GES': (np.float64(0.226), np.float64(0.203)), 'GCM-PC': (np.float64(0.3), np.float64(0.282)), 'GCM-true': (np.float64(0.048), np.float64(0.042)), 'GCM-true boosted': (np.float64(0.047), None), 'SHAP-cond': (np.float64(0.217), np.float64(0.215)), 'SHAP-int': (np.float64(0.207), np.float64(0.211))}
+GCM-true minus SHAP (-0.159, [-0.177, -0.141], 'p=7.9e-47', 'n=285') [('direct', -0.015, [-0.019, -0.011], '1.7e-10'), ('confounding', -0.127, [-0.144, -0.111], '2.1e-14'), ('latent', -0.055, [-0.07, -0.041], '1.7e-10'), ('mediation', -0.161, [-0.177, -0.146], '1.1e-14'), ('collider', -0.398, [-0.445, -0.351], '1.1e-14'), ('mixed', -0.215, [-0.258, -0.177], '1.7e-10')]
+GCM-true boosted minus SHAP (-0.159, [-0.178, -0.141], 'p=3.2e-48', 'n=285') [('direct', -0.018, [-0.022, -0.014], '4.9e-13'), ('confounding', -0.129, [-0.144, -0.114], '1.1e-14'), ('latent', -0.057, [-0.07, -0.045], '2.9e-13'), ('mediation', -0.159, [-0.174, -0.145], '1.1e-14'), ('collider', -0.398, [-0.446, -0.351], '1.1e-14'), ('mixed', -0.209, [-0.253, -0.169], '5.8e-11')]
+GCM-GES minus SHAP (0.02, [-0.008, 0.047], 'p=0.58', 'n=285') [('direct', -0.014, [-0.018, -0.01], '5.3e-09'), ('confounding', 0.104, [0.051, 0.162], '0.032'), ('latent', 0.025, [0.011, 0.043], '0.019'), ('mediation', 0.021, [-0.017, 0.064], '0.53'), ('collider', -0.114, [-0.214, -0.007], '0.032'), ('mixed', 0.127, [0.025, 0.231], '0.31')]
+GCM-PC minus SHAP (0.094, [0.067, 0.121], 'p=3.7e-08', 'n=285') [('direct', 0.011, [-0.001, 0.024], '0.83'), ('confounding', 0.114, [0.063, 0.17], '0.0072'), ('latent', 0.075, [0.054, 0.099], '9.6e-09'), ('mediation', -0.002, [-0.032, 0.031], '0.37'), ('collider', 0.171, [0.076, 0.271], '0.0072'), ('mixed', 0.236, [0.123, 0.346], '0.0072')]
+boosted minus spline (-0.0, [-0.002, 0.002], 'p=0.67', 'n=285')
+== PC with a kernel test
+                          shd     f1     tv    mae      w  empty    sec
+method       nonlinear                                                 
+PC, Fisher z 0          2.798  0.648  0.320  0.105  0.504  0.073  0.008
+             1          3.242  0.612  0.325  0.103  0.498  0.089  0.008
+PC, kernel   0          3.091  0.610  0.337  0.112  0.469  0.071  5.873
+             1          2.693  0.668  0.261  0.092  0.571  0.044  6.210
+                shd     f1     tv      w
+method                                  
+PC, Fisher z  3.020  0.630  0.323  0.501
+PC, kernel    2.892  0.639  0.299  0.520
+motif                   direct  confounding  latent  mediation  collider  mixed
+method       nonlinear                                                         
+PC, Fisher z 0           0.057        0.361   0.262      0.208     0.625  0.409
+             1           0.057        0.264   0.275      0.232     0.689  0.435
+PC, kernel   0           0.050        0.389   0.275      0.245     0.628  0.436
+             1           0.084        0.221   0.251      0.215     0.411  0.381
+Fisher run equals n.csv True
+linear kernel minus Fisher TV (0.017, [-0.004, 0.037], 'p=0.022', 'n=150') SHD (0.293, [0.156, 0.433], 'p=1.4e-05', 'n=150') kernel minus SHAP (0.104, [0.072, 0.138], 'p=1.9e-07', 'n=150')
+nonlinear kernel minus Fisher TV (-0.065, [-0.099, -0.033], 'p=0.004', 'n=150') SHD (-0.549, [-0.787, -0.327], 'p=2.4e-05', 'n=150') kernel minus SHAP (0.035, [0.006, 0.066], 'p=0.053', 'n=150')
