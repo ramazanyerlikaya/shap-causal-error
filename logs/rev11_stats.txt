@@ -1,0 +1,117 @@
+== share of data sets without any effect; TV with TV=1 and with an even split for these data sets
+             empty     tv  tv_even_split
+method                                  
+GCM-GES      0.029  0.208          0.195
+GCM-LiNGAM   0.077  0.327          0.282
+GCM-NOTEARS  0.501  0.772          0.451
+GCM-PC       0.066  0.284          0.255
+== types of discovery error (%)
+             missing  extra  reversed  undirected
+method                                           
+GCM-GES          7.8   32.2      19.5        40.5
+GCM-LiNGAM       3.5   52.8      43.7         0.0
+GCM-NOTEARS     12.6   28.0      59.4         0.0
+GCM-PC          11.8   22.3      26.6        39.2
+without NOTEARS {'missing': 7.6, 'extra': 36.4, 'reversed': 30.7, 'undirected': 25.3}
+== learned graphs, light tunnel
+                       shd    f1  empty    tv
+cond    method                               
+causes  GCM-GES       1.00  0.86   0.00  0.03
+        GCM-LiNGAM    1.33  0.81   0.00  0.09
+        GCM-NOTEARS   7.00  0.00   1.00  1.00
+        GCM-PC        1.00  0.86   0.00  0.03
+        GCM-RESIT     4.89  0.34   0.00  0.53
+hidden  GCM-GES       5.94  0.51   0.00  0.58
+        GCM-LiNGAM    3.57  0.73   0.00  0.17
+        GCM-NOTEARS   8.90  0.07   0.47  0.83
+        GCM-PC        5.96  0.50   0.08  0.62
+        GCM-RESIT     8.72  0.16   0.21  0.87
+sensors GCM-GES       1.17  0.93   0.00  0.03
+        GCM-LiNGAM    1.17  0.93   0.00  0.07
+        GCM-NOTEARS  13.86  0.02   0.06  0.99
+        GCM-PC        7.53  0.52   0.01  0.29
+        GCM-RESIT    13.97  0.09   0.21  0.93
+== collider experiment, interventional SHAP
+                            tv  false     r2
+cond                                        
+D and L                  0.403  0.402  0.676
+combined                 0.424  0.423  0.674
+common effect of causes  0.174  0.174  0.557
+control                  0.158  0.157  0.557
+effect of target         0.388  0.387  0.676
+== SHAP at n=500, linear and nonlinear {0: 0.233, 1: 0.226}
+== inter
+motif             collider  confounding  direct  latent  mediation  mixed
+method                                                                   
+GCM-GES              0.309        0.270   0.032   0.203      0.216  0.348
+GCM-PC               0.595        0.281   0.057   0.253      0.192  0.436
+GCM-true             0.026        0.039   0.031   0.122      0.033  0.024
+GCM-true boosted     0.025        0.038   0.028   0.121      0.035  0.031
+SHAP-cond            0.459        0.196   0.056   0.203      0.139  0.280
+SHAP-int             0.423        0.166   0.046   0.178      0.194  0.281
+SHAP-int, distance to the average direct effects {'collider': 0.423, 'confounding': 0.091, 'direct': 0.046, 'latent': 0.177, 'mediation': 0.085, 'mixed': 0.282}
+== inter2
+motif             collider  confounding  direct  latent  mediation  mixed
+method                                                                   
+GCM-GES              0.322        0.276   0.043   0.221      0.259  0.277
+GCM-PC               0.464        0.292   0.068   0.251      0.259  0.347
+GCM-true             0.040        0.051   0.036   0.122      0.053  0.046
+GCM-true boosted     0.047        0.047   0.033   0.121      0.049  0.039
+SHAP-cond            0.443        0.216   0.071   0.215      0.169  0.299
+SHAP-int             0.397        0.152   0.055   0.183      0.198  0.291
+SHAP-int, distance to the average direct effects {'collider': 0.397, 'confounding': 0.111, 'direct': 0.055, 'latent': 0.183, 'mediation': 0.114, 'mixed': 0.286}
+== edge between a feature and Y
+fci
+fci                    -->   <--   <->   <-o  none   o->   o-o
+cond   feature cause                                          
+hidden N       False  0.00  0.00  0.00  0.00  1.00  0.00  0.00
+       X1      True   0.00  0.01  0.17  0.01  0.17  0.63  0.01
+       X2      False  0.01  0.03  0.13  0.01  0.21  0.61  0.01
+       X3      True   0.01  0.00  0.01  0.00  0.00  0.93  0.05
+latent N       False  0.00  0.00  0.00  0.00  1.00  0.00  0.00
+       X1      True   0.00  0.00  0.18  0.00  0.13  0.69  0.00
+       X2      False  0.00  0.00  0.12  0.00  0.22  0.66  0.00
+       X3      True   0.00  0.00  0.02  0.00  0.00  0.98  0.00
+       X4      True   0.00  0.00  0.02  0.00  0.00  0.98  0.00
+PC
+PC                     -->   <--  none   o-o
+cond   feature cause                        
+hidden N       False  0.00  0.00  1.00  0.00
+       X1      True   0.61  0.19  0.17  0.03
+       X2      False  0.61  0.17  0.21  0.02
+       X3      True   0.69  0.01  0.00  0.30
+latent N       False  0.00  0.00  1.00  0.00
+       X1      True   0.69  0.18  0.13  0.00
+       X2      False  0.66  0.12  0.22  0.00
+       X3      True   0.97  0.02  0.00  0.01
+       X4      True   0.96  0.02  0.00  0.02
+GES
+GES                    -->   <--  none   o-o
+cond   feature cause                        
+hidden N       False  0.00  0.00  1.00  0.00
+       X1      True   0.80  0.08  0.12  0.00
+       X2      False  0.59  0.28  0.11  0.01
+       X3      True   0.86  0.00  0.00  0.14
+latent N       False  0.01  0.00  0.99  0.00
+       X1      True   0.88  0.05  0.07  0.00
+       X2      False  0.75  0.15  0.11  0.00
+       X3      True   1.00  0.00  0.00  0.00
+       X4      True   1.00  0.00  0.00  0.00
+== refutation tests of the GCM
+              true    err  placebo    rcc  subset  repeat
+motif                                                    
+collider     0.513  0.023    0.066  0.018   0.017   0.016
+confounding  0.462  0.023    0.063  0.018   0.020   0.016
+direct       0.480  0.024    0.061  0.015   0.014   0.015
+latent       0.442  0.077    0.062  0.016   0.018   0.013
+mediation    0.494  0.027    0.064  0.015   0.018   0.017
+mixed        0.521  0.027    0.065  0.016   0.020   0.014
+== light tunnel: reference from splines and from 15 bins, largest and mean difference 0.0254 0.0077
+         y  r2_linear  r2_additive   kurt  cor_abs_res_level
+0     ir_1      0.916        0.920  1.628              0.445
+1     ir_2      0.917        0.927  1.438              0.436
+2     ir_3      0.860        0.868  1.073              0.473
+3    vis_1      0.918        0.923  1.362              0.470
+4    vis_2      0.925        0.934  1.540              0.455
+5    vis_3      0.872        0.876  1.691              0.452
+6  current      0.575        0.578  0.411              0.312
