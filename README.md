@@ -43,7 +43,10 @@ The last two commands stop if `res/` contains result files, so that stored resul
 | Text: PC with a kernel test | extra4.py kci | kci.csv | rev7_stats.py |
 | Text: RESIT | extra5.py resit | resit.csv | rev8_stats.py |
 | Text: single DAGs of PC and GES | extra5.py dags | dags.csv | rev8_stats.py |
-| Text: refutation tests | refute.py | refute.csv | rev10_stats.py |
+| Text: refutation tests | refute.py, extra6.py refgcm | refute.csv, refgcm.csv | rev10_stats.py, rev11_stats.py |
+| Text: FCI | extra6.py fci | fci.csv | rev11_stats.py |
+| Text: second estimate of the light-tunnel effects, linearity | extra6.py truthcheck (needs the light-tunnel data) | truthcheck.csv, tunnel_linear.csv | rev11_stats.py |
+| Text: data sets without any effect, types of discovery error, interactions and direct effects | - | main.csv, errtypes.csv, chamber.csv, inter.csv, inter2.csv | rev11_stats.py |
 | Text: wrong edges by motif, linear and nonlinear SCMs, number of Shapley draws | - | edge_errors.csv, main.csv, base.csv | rev10_stats.py |
 
 `rev6_stats.py` computes the two parts of the TV distance, the ratio of the distances to total and direct effects, and the gains and losses of GES.
