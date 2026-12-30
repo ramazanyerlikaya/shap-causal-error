@@ -47,7 +47,7 @@ hidden {'red': 36, 'blue': 36} R2 {'mean': {'causes': 0.896, 'hidden': 0.734, 's
 causes
                    tv    tv4  false    mae  regret   top1    shd     f1  empty    min    max
 method                                                                                      
-Causal Shapley  0.052  0.052  0.030  0.026     NaN  1.000    NaN    NaN    0.0  0.046  0.061
+Causal Shapley  0.026  0.026  0.017  0.018     NaN  1.000    NaN    NaN    0.0  0.022  0.033
 GCM-GES         0.031  0.031  0.000  0.017   0.000  1.000  1.000  0.857    0.0  0.027  0.036
 GCM-LiNGAM      0.085  0.085  0.000  0.031   0.055  0.889  1.333  0.811    0.0  0.028  0.200
 GCM-NOTEARS     1.000  1.000    NaN  0.267   1.113  0.000  7.000  0.000    1.0  1.000  1.000
@@ -56,26 +56,26 @@ GCM-RESIT       0.530  0.530  0.000  0.148   0.358  0.278  4.889  0.336    0.0  
 GCM-true        0.030  0.030  0.000  0.016   0.000  1.000    NaN    NaN    0.0  0.023  0.035
 SHAP-cond       0.035  0.035  0.024  0.019   0.000  1.000    NaN    NaN    0.0  0.029  0.043
 SHAP-int        0.025  0.025  0.017  0.015   0.000  1.000    NaN    NaN    0.0  0.019  0.031
-do-Shapley      0.045  0.045  0.025  0.023     NaN  1.000    NaN    NaN    0.0  0.040  0.053
+do-Shapley      0.017  0.017  0.000  0.013     NaN  1.000    NaN    NaN    0.0  0.011  0.023
 seed sd 0.0436 0.0436
 sensors
                    tv    tv4  false    mae  regret   top1     shd     f1  empty    min    max
 method                                                                                       
-Causal Shapley  0.141  0.141  0.141  0.080     NaN  1.000     NaN    NaN  0.000  0.089  0.210
-GCM-GES         0.029  0.029  0.014  0.016   0.000  1.000   1.167  0.934  0.000  0.019  0.061
-GCM-LiNGAM      0.072  0.072  0.029  0.032   0.056  0.917   1.167  0.930  0.000  0.017  0.204
-GCM-NOTEARS     0.988  0.988  0.961  0.413   1.147  0.000  13.861  0.020  0.056  0.891  1.000
-GCM-PC          0.287  0.287  0.149  0.122   0.096  0.903   7.528  0.521  0.014  0.163  0.631
-GCM-RESIT       0.927  0.927  0.819  0.351   1.102  0.000  13.972  0.086  0.208  0.707  1.000
-GCM-true        0.020  0.020  0.000  0.012   0.000  1.000     NaN    NaN  0.000  0.017  0.023
-SHAP-cond       0.419  0.419  0.419  0.223   0.063  0.639     NaN    NaN  0.000  0.362  0.484
-SHAP-int        0.210  0.210  0.210  0.119   0.015  0.986     NaN    NaN  0.000  0.095  0.362
-do-Shapley      0.055  0.055  0.051  0.027     NaN  1.000     NaN    NaN  0.000  0.051  0.064
-seed sd 0.0787 0.0787
+Causal Shapley  0.120  0.221  0.120  0.063     NaN  1.000     NaN    NaN  0.000  0.066  0.184
+GCM-GES         0.029  0.046  0.014  0.016   0.000  1.000   1.167  0.934  0.000  0.019  0.061
+GCM-LiNGAM      0.072  0.063  0.029  0.032   0.056  0.917   1.167  0.930  0.000  0.017  0.204
+GCM-NOTEARS     0.988  0.975  0.961  0.413   1.147  0.000  13.861  0.020  0.056  0.891  1.000
+GCM-PC          0.287  0.503  0.149  0.122   0.096  0.903   7.528  0.521  0.014  0.163  0.631
+GCM-RESIT       0.927  0.895  0.819  0.351   1.102  0.000  13.972  0.086  0.208  0.707  1.000
+GCM-true        0.020  0.026  0.000  0.012   0.000  1.000     NaN    NaN  0.000  0.017  0.023
+SHAP-cond       0.419  0.623  0.419  0.223   0.063  0.639     NaN    NaN  0.000  0.362  0.484
+SHAP-int        0.210  0.358  0.210  0.119   0.015  0.986     NaN    NaN  0.000  0.095  0.362
+do-Shapley      0.013  0.010  0.000  0.011     NaN  1.000     NaN    NaN  0.000  0.009  0.020
+seed sd 0.0787 0.1188
 hidden
                    tv    tv4  false    mae  regret   top1    shd     f1  empty    min    max
 method                                                                                      
-Causal Shapley  0.700  0.684  0.700  0.214     NaN  0.000    NaN    NaN  0.000  0.631  0.764
+Causal Shapley  0.696  0.683  0.696  0.212     NaN  0.000    NaN    NaN  0.000  0.633  0.765
 GCM-GES         0.581  0.580  0.581  0.164   0.583  0.069  5.944  0.506  0.000  0.408  0.899
 GCM-LiNGAM      0.168  0.168  0.152  0.051   0.182  0.722  3.569  0.727  0.000  0.016  0.389
 GCM-NOTEARS     0.835  0.835  0.586  0.153   0.546  0.167  8.903  0.066  0.472  0.565  1.000
@@ -84,19 +84,19 @@ GCM-RESIT       0.868  0.868  0.788  0.209   0.596  0.042  8.722  0.161  0.208  
 GCM-true        0.023  0.023  0.000  0.010   0.000  1.000    NaN    NaN  0.000  0.014  0.031
 SHAP-cond       0.732  0.722  0.732  0.225   0.657  0.000    NaN    NaN  0.000  0.692  0.803
 SHAP-int        0.762  0.754  0.762  0.295   0.657  0.000    NaN    NaN  0.000  0.598  0.919
-do-Shapley      0.085  0.059  0.085  0.019     NaN  1.000    NaN    NaN  0.000  0.084  0.085
+do-Shapley      0.011  0.011  0.000  0.006     NaN  1.000    NaN    NaN  0.000  0.008  0.014
 seed sd 0.1289 0.1289
-causes data sets with smaller TV than SHAP-int {'Causal Shapley': 0, 'GCM-GES': 20, 'GCM-LiNGAM': 20, 'GCM-NOTEARS': 0, 'GCM-PC': 20, 'GCM-RESIT': 0, 'GCM-true': 20, 'SHAP-cond': 8, 'do-Shapley': 0} of 72
-sensors data sets with smaller TV than SHAP-int {'Causal Shapley': 71, 'GCM-GES': 72, 'GCM-LiNGAM': 64, 'GCM-NOTEARS': 0, 'GCM-PC': 13, 'GCM-RESIT': 0, 'GCM-true': 72, 'SHAP-cond': 0, 'do-Shapley': 72} of 72
+causes data sets with smaller TV than SHAP-int {'Causal Shapley': 36, 'GCM-GES': 20, 'GCM-LiNGAM': 20, 'GCM-NOTEARS': 0, 'GCM-PC': 20, 'GCM-RESIT': 0, 'GCM-true': 20, 'SHAP-cond': 8, 'do-Shapley': 58} of 72
+sensors data sets with smaller TV than SHAP-int {'Causal Shapley': 72, 'GCM-GES': 72, 'GCM-LiNGAM': 64, 'GCM-NOTEARS': 0, 'GCM-PC': 13, 'GCM-RESIT': 0, 'GCM-true': 72, 'SHAP-cond': 0, 'do-Shapley': 72} of 72
 hidden data sets with smaller TV than SHAP-int {'Causal Shapley': 36, 'GCM-GES': 61, 'GCM-LiNGAM': 72, 'GCM-NOTEARS': 25, 'GCM-PC': 53, 'GCM-RESIT': 17, 'GCM-true': 72, 'SHAP-cond': 36, 'do-Shapley': 72} of 72
-hiding, SHAP-int shared four 0.21 -> 0.754 higher in 72 of 72
-hiding, SHAP-cond shared four 0.419 -> 0.722 higher in 72 of 72
-hiding, GCM-true shared four 0.02 -> 0.023 higher in 36 of 72
-hiding, Causal Shapley shared four 0.141 -> 0.684 higher in 72 of 72
-hiding, do-Shapley shared four 0.055 -> 0.059 higher in 44 of 72
+hiding, SHAP-int shared four 0.358 -> 0.754 higher in 72 of 72
+hiding, SHAP-cond shared four 0.623 -> 0.722 higher in 72 of 72
+hiding, GCM-true shared four 0.026 -> 0.023 higher in 32 of 72
+hiding, Causal Shapley shared four 0.221 -> 0.683 higher in 72 of 72
+hiding, do-Shapley shared four 0.01 -> 0.011 higher in 24 of 72
 target           ir_1   ir_2   ir_3  vis_1  vis_2  vis_3
 method                                                  
-Causal Shapley  0.132  0.142  0.153  0.131  0.141  0.148
+Causal Shapley  0.109  0.123  0.135  0.108  0.119  0.128
 GCM-GES         0.024  0.025  0.034  0.027  0.029  0.038
 GCM-LiNGAM      0.065  0.066  0.192  0.034  0.030  0.048
 GCM-NOTEARS     0.984  1.000  1.000  1.000  0.986  0.959
@@ -105,7 +105,7 @@ GCM-RESIT       0.875  0.914  1.000  0.924  0.953  0.898
 GCM-true        0.019  0.020  0.023  0.020  0.017  0.020
 SHAP-cond       0.405  0.422  0.424  0.414  0.427  0.423
 SHAP-int        0.189  0.212  0.237  0.186  0.210  0.229
-do-Shapley      0.051  0.054  0.053  0.057  0.064  0.053
+do-Shapley      0.009  0.010  0.009  0.020  0.016  0.016
 == one wrong edge 2160
              tv      w  empty    mae  regret    n
 kind                                             
