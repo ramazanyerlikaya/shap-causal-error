@@ -293,3 +293,16 @@ PC, kernel   0           0.050        0.389   0.275      0.245     0.628  0.436
 Fisher run equals n.csv True
 linear kernel minus Fisher TV (0.017, [-0.004, 0.037], 'p=0.022', 'n=150') SHD (0.293, [0.156, 0.433], 'p=1.4e-05', 'n=150') kernel minus SHAP (0.104, [0.072, 0.138], 'p=1.9e-07', 'n=150')
 nonlinear kernel minus Fisher TV (-0.065, [-0.099, -0.033], 'p=0.004', 'n=150') SHD (-0.549, [-0.787, -0.327], 'p=2.4e-05', 'n=150') kernel minus SHAP (0.035, [0.006, 0.066], 'p=0.053', 'n=150')
+== removal against reversal of the same edge
+raw means {'Ekleme': 0.05125, 'Silme': 0.23951, 'Ters çevirme': 0.29459} SHAP 0.21854
+removals 4437 pairs 3780 paired difference (0.042, [0.036, 0.048], 'p=4.1e-34', 'n=300')
+SCMs: equal 102 {'collider': 0, 'confounding': 0, 'direct': 50, 'latent': 50, 'mediation': 0, 'mixed': 2} reversal worse 194 better 4 smallest nonzero 0.00016
+zero handling {'wilcox': '4.1e-34', 'pratt': '4.7e-40'}
+== Monte Carlo, data set level
+kind  Added                   Repeat                  
+       mean <lambda_0>    max   mean <lambda_0>    max
+m                                                     
+200   0.083      0.160  0.234  0.049      0.082  0.143
+500   0.056      0.091  0.154  0.031      0.062  0.087
+1000  0.042      0.075  0.142  0.022      0.038  0.056
+4000  0.030      0.058  0.131  0.011      0.020  0.035

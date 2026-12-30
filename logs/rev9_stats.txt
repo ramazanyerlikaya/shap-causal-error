@@ -1,0 +1,131 @@
+== zero effects: interventions on the electronics of one sensor
+    changed                        exp   shift  sd_ratio
+0      ir_1      uniform_t_ir_1_strong  -1.931     0.135
+7      ir_1  uniform_diode_ir_1_strong  -1.580     0.284
+15     ir_2      uniform_t_ir_2_strong  -1.939     0.137
+22     ir_2  uniform_diode_ir_2_strong  -1.578     0.281
+30     ir_3      uniform_t_ir_3_strong  -1.890     0.138
+37     ir_3  uniform_diode_ir_3_strong  -1.561     0.266
+45    vis_1     uniform_t_vis_1_strong  -1.873     0.134
+52    vis_1    uniform_diode_vis_1_mid  -1.279     0.405
+60    vis_2     uniform_t_vis_2_strong  -1.834     0.138
+67    vis_2    uniform_diode_vis_2_mid  -1.269     0.393
+75    vis_3     uniform_t_vis_3_strong  -1.771     0.138
+82    vis_3    uniform_diode_vis_3_mid  -1.239     0.409
+90  current       uniform_osr_c_strong   0.037     0.770
+97  current         uniform_v_c_strong  40.173     4.552
+other sensors 84 max |shift| 0.099 mean 0.036 |z|>1.96 share 0.119 |z| max 3.08
+== color interventions against effects from the randomized rows
+        y  color  shift  effect     dx  per_sd
+0    ir_1    red  2.698   0.671  3.403   0.793
+1    ir_1  green  1.708   0.418  3.423   0.499
+2    ir_1   blue  1.108   0.257  3.478   0.319
+3    ir_2    red  2.665   0.667  3.403   0.783
+4    ir_2  green  1.590   0.400  3.423   0.465
+5    ir_2   blue  1.200   0.280  3.478   0.345
+6    ir_3    red  2.559   0.643  3.403   0.752
+7    ir_3  green  1.683   0.416  3.423   0.492
+8    ir_3   blue  1.190   0.267  3.478   0.342
+9   vis_1    red  0.944   0.222  3.403   0.277
+10  vis_1  green  1.696   0.399  3.423   0.495
+11  vis_1   blue  2.863   0.690  3.478   0.823
+12  vis_2    red  0.900   0.208  3.403   0.264
+13  vis_2  green  1.547   0.363  3.423   0.452
+14  vis_2   blue  2.980   0.709  3.478   0.857
+15  vis_3    red  0.859   0.207  3.403   0.252
+16  vis_3  green  1.612   0.388  3.423   0.471
+17  vis_3   blue  2.852   0.676  3.478   0.820
+same order of colors 6 of 6; strongest same 6
+== reverse prediction
+  target     r2
+0    red  0.883
+1  green  0.849
+2   blue  0.915
+true shares {'causes': [0.323, 0.297, 0.363, 0.016, 0.0], 'hidden': [0.178, 0.624, 0.197, 0.0, 0.0], 'sensors': [0.329, 0.302, 0.369, 0.0, 0.0]}
+attribution shares, SHAP-int {'causes': [0.32, 0.295, 0.35, 0.018, 0.017], 'hidden': [0.103, 0.075, 0.097, 0.118, 0.607], 'sensors': [0.265, 0.241, 0.284, 0.028, 0.182]}
+hidden {'red': 36, 'blue': 36} R2 {'mean': {'causes': 0.896, 'hidden': 0.734, 'sensors': 0.89}, 'min': {'causes': 0.844, 'hidden': 0.578, 'sensors': 0.834}}
+causes
+                   tv    tv4  false    mae  regret   top1    shd     f1  empty    min    max
+method                                                                                      
+Causal Shapley  0.052  0.052  0.030  0.026     NaN  1.000    NaN    NaN    0.0  0.046  0.061
+GCM-GES         0.031  0.031  0.000  0.017   0.000  1.000  1.000  0.857    0.0  0.027  0.036
+GCM-LiNGAM      0.085  0.085  0.000  0.031   0.055  0.889  1.333  0.811    0.0  0.028  0.200
+GCM-NOTEARS     1.000  1.000    NaN  0.267   1.113  0.000  7.000  0.000    1.0  1.000  1.000
+GCM-PC          0.031  0.031  0.000  0.017   0.000  1.000  1.000  0.857    0.0  0.027  0.036
+GCM-RESIT       0.530  0.530  0.000  0.148   0.358  0.278  4.889  0.336    0.0  0.406  0.700
+GCM-true        0.030  0.030  0.000  0.016   0.000  1.000    NaN    NaN    0.0  0.023  0.035
+SHAP-cond       0.035  0.035  0.024  0.019   0.000  1.000    NaN    NaN    0.0  0.029  0.043
+SHAP-int        0.025  0.025  0.017  0.015   0.000  1.000    NaN    NaN    0.0  0.019  0.031
+do-Shapley      0.045  0.045  0.025  0.023     NaN  1.000    NaN    NaN    0.0  0.040  0.053
+seed sd 0.0436 0.0436
+sensors
+                   tv    tv4  false    mae  regret   top1     shd     f1  empty    min    max
+method                                                                                       
+Causal Shapley  0.141  0.141  0.141  0.080     NaN  1.000     NaN    NaN  0.000  0.089  0.210
+GCM-GES         0.029  0.029  0.014  0.016   0.000  1.000   1.167  0.934  0.000  0.019  0.061
+GCM-LiNGAM      0.072  0.072  0.029  0.032   0.056  0.917   1.167  0.930  0.000  0.017  0.204
+GCM-NOTEARS     0.988  0.988  0.961  0.413   1.147  0.000  13.861  0.020  0.056  0.891  1.000
+GCM-PC          0.287  0.287  0.149  0.122   0.096  0.903   7.528  0.521  0.014  0.163  0.631
+GCM-RESIT       0.927  0.927  0.819  0.351   1.102  0.000  13.972  0.086  0.208  0.707  1.000
+GCM-true        0.020  0.020  0.000  0.012   0.000  1.000     NaN    NaN  0.000  0.017  0.023
+SHAP-cond       0.419  0.419  0.419  0.223   0.063  0.639     NaN    NaN  0.000  0.362  0.484
+SHAP-int        0.210  0.210  0.210  0.119   0.015  0.986     NaN    NaN  0.000  0.095  0.362
+do-Shapley      0.055  0.055  0.051  0.027     NaN  1.000     NaN    NaN  0.000  0.051  0.064
+seed sd 0.0787 0.0787
+hidden
+                   tv    tv4  false    mae  regret   top1    shd     f1  empty    min    max
+method                                                                                      
+Causal Shapley  0.700  0.684  0.700  0.214     NaN  0.000    NaN    NaN  0.000  0.631  0.764
+GCM-GES         0.581  0.580  0.581  0.164   0.583  0.069  5.944  0.506  0.000  0.408  0.899
+GCM-LiNGAM      0.168  0.168  0.152  0.051   0.182  0.722  3.569  0.727  0.000  0.016  0.389
+GCM-NOTEARS     0.835  0.835  0.586  0.153   0.546  0.167  8.903  0.066  0.472  0.565  1.000
+GCM-PC          0.623  0.623  0.522  0.160   0.485  0.194  5.958  0.503  0.083  0.357  0.842
+GCM-RESIT       0.868  0.868  0.788  0.209   0.596  0.042  8.722  0.161  0.208  0.502  1.000
+GCM-true        0.023  0.023  0.000  0.010   0.000  1.000    NaN    NaN  0.000  0.014  0.031
+SHAP-cond       0.732  0.722  0.732  0.225   0.657  0.000    NaN    NaN  0.000  0.692  0.803
+SHAP-int        0.762  0.754  0.762  0.295   0.657  0.000    NaN    NaN  0.000  0.598  0.919
+do-Shapley      0.085  0.059  0.085  0.019     NaN  1.000    NaN    NaN  0.000  0.084  0.085
+seed sd 0.1289 0.1289
+causes data sets with smaller TV than SHAP-int {'Causal Shapley': 0, 'GCM-GES': 20, 'GCM-LiNGAM': 20, 'GCM-NOTEARS': 0, 'GCM-PC': 20, 'GCM-RESIT': 0, 'GCM-true': 20, 'SHAP-cond': 8, 'do-Shapley': 0} of 72
+sensors data sets with smaller TV than SHAP-int {'Causal Shapley': 71, 'GCM-GES': 72, 'GCM-LiNGAM': 64, 'GCM-NOTEARS': 0, 'GCM-PC': 13, 'GCM-RESIT': 0, 'GCM-true': 72, 'SHAP-cond': 0, 'do-Shapley': 72} of 72
+hidden data sets with smaller TV than SHAP-int {'Causal Shapley': 36, 'GCM-GES': 61, 'GCM-LiNGAM': 72, 'GCM-NOTEARS': 25, 'GCM-PC': 53, 'GCM-RESIT': 17, 'GCM-true': 72, 'SHAP-cond': 36, 'do-Shapley': 72} of 72
+hiding, SHAP-int shared four 0.21 -> 0.754 higher in 72 of 72
+hiding, SHAP-cond shared four 0.419 -> 0.722 higher in 72 of 72
+hiding, GCM-true shared four 0.02 -> 0.023 higher in 36 of 72
+hiding, Causal Shapley shared four 0.141 -> 0.684 higher in 72 of 72
+hiding, do-Shapley shared four 0.055 -> 0.059 higher in 44 of 72
+target           ir_1   ir_2   ir_3  vis_1  vis_2  vis_3
+method                                                  
+Causal Shapley  0.132  0.142  0.153  0.131  0.141  0.148
+GCM-GES         0.024  0.025  0.034  0.027  0.029  0.038
+GCM-LiNGAM      0.065  0.066  0.192  0.034  0.030  0.048
+GCM-NOTEARS     0.984  1.000  1.000  1.000  0.986  0.959
+GCM-PC          0.249  0.366  0.253  0.275  0.345  0.233
+GCM-RESIT       0.875  0.914  1.000  0.924  0.953  0.898
+GCM-true        0.019  0.020  0.023  0.020  0.017  0.020
+SHAP-cond       0.405  0.422  0.424  0.414  0.427  0.423
+SHAP-int        0.189  0.212  0.237  0.186  0.210  0.229
+do-Shapley      0.051  0.054  0.053  0.057  0.064  0.053
+== one wrong edge 2160
+             tv      w  empty    mae  regret    n
+kind                                             
+Added     0.024  1.000    0.0  0.014     NaN  864
+Removed   0.124  0.747    0.0  0.040     NaN  648
+Reversed  0.191  0.588    0.0  0.084     NaN  648
+                   tv      w    n
+kind     at_y                    
+Added    False  0.018  1.000  576
+         True   0.037  1.000  288
+Removed  False  0.020  1.000  432
+         True   0.333  0.241  216
+Reversed False  0.120  0.762  432
+         True   0.333  0.241  216
+by rank of the affected cause (1=strongest)
+                  tv      w
+kind     rank              
+Removed  1     0.515  0.000
+         2     0.302  0.208
+         3     0.183  0.514
+Reversed 1     0.515  0.000
+         2     0.302  0.208
+         3     0.183  0.514
