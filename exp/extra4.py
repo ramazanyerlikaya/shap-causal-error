@@ -5,20 +5,23 @@ import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from extra import *
 def add_model(X,y): return make_pipeline(StandardScaler(),SplineTransformer(n_knots=5,degree=3,extrapolation="linear"),Ridge(1.)).fit(X,y)   # same family as the GCM mechanisms
 def graph_shapley(f,g,df,F,Xe,seed,M=50):
-    """Two Shapley attributions from one GCM fitted on graph g, all 2^5 coalitions, M draws per test point and coalition.
-    model:   v(S)=E[f(X)|do(X_S=x_S)] (causal Shapley values);  outcome: v(S)=E[Y|do(X_S=x_S)] (do-Shapley values, plug-in estimate)."""
-    r=np.random.default_rng(seed); S0=fit_gcm(g,df); order=list(nx.topological_sort(g)); n=len(Xe)*M; d=len(F); vf=np.empty((2**d,len(Xe))); vy=np.empty((2**d,len(Xe))); res={}
+    """Two Shapley attributions from one GCM fitted on graph g, all 2^5 coalitions, M draws of the noise terms.
+    model:   v(S)=E[f(X)|do(X_S=x_S)] (causal Shapley values);  outcome: v(S)=E[Y|do(X_S=x_S)] (do-Shapley values, plug-in estimate).
+    The same M draws are used for every test point and coalition (common random numbers). With independent draws the noise of
+    v(S+j)-v(S) does not cancel, and |phi_j| turns it into a positive attribution even for features without any effect.
+    The noise of Y itself is integrated out (mu)."""
+    r=np.random.default_rng(seed); S0=fit_gcm(g,df); order=list(nx.topological_sort(g)); nT=len(Xe); n=nT*M; d=len(F); vf=np.empty((2**d,nT)); vy=np.empty((2**d,nT)); res={}
     for x in order:
-        pa=sorted(g.predecessors(x)); me=S0.causal_mechanism(x); res[x]=(pa,me,(df[x].to_numpy()-me.prediction_model.predict(df[pa].to_numpy()).ravel()) if pa else df[x].to_numpy())
+        pa=sorted(g.predecessors(x)); me=S0.causal_mechanism(x); e=(df[x].to_numpy()-me.prediction_model.predict(df[pa].to_numpy()).ravel()) if pa else df[x].to_numpy(); res[x]=(pa,me,e,np.tile(r.choice(e,M),nT))
     for b,S in enumerate(subsets(d)):
         V={}
         for x in order:
             if x in F and F.index(x) in S: V[x]=np.repeat(Xe[:,F.index(x)],M); continue
-            pa,me,e=res[x]; ep=r.choice(e,n)
+            pa,me,e,ep=res[x]
             if pa: mu=me.prediction_model.predict(np.column_stack([V[p] for p in pa])).ravel(); V[x]=mu+ep
             else: mu=np.full(n,e.mean()); V[x]=ep
-            if x=="Y": vy[b]=mu.reshape(len(Xe),M).mean(1)
-        vf[b]=f.predict(np.column_stack([V[x] for x in F])).reshape(len(Xe),M).mean(1)
+            if x=="Y": vy[b]=mu.reshape(nT,M).mean(1)
+        vf[b]=f.predict(np.column_stack([V[x] for x in F])).reshape(nT,M).mean(1)
     return np.abs(shapley_from_v(vf,d)).mean(0),np.abs(shapley_from_v(vy,d)).mean(0)
 def row(b,me,a,tot,**z): m=metrics(a,tot); return {**b,"method":me,"tv":m["tv"],"false":m["false"],"top1":m["top1"],"mae":float(np.abs(np.asarray(a)-tot).mean()),"empty":empty(a),"attr":json.dumps([round(float(x),5) for x in a]),**z}
 def data(s,i,k):
@@ -27,7 +30,8 @@ def base(motif,i,k):
     s=SCM(motif,i,i%2==1); df,X,Xe,ye=data(s,i,k); F=s.F; y=df["Y"].to_numpy(); tot=np.array([s.total[j] for j in F]); dr=np.array([s.direct[j] for j in F]); b=dict(motif=motif,scm=i,seed=k); R=[]
     f=fit_model("gbm",X,y,k); h=add_model(X,y); r2=float(r2_score(ye,f.predict(Xe))); r2a=float(r2_score(ye,h.predict(Xe)))
     for me,a in (("SHAP-int additive",np.abs(shap_interventional(h,"add",X,Xe[:200],k)).mean(0)),("SHAP-cond additive",np.abs(shap_conditional(h,X,Xe[:200])).mean(0))): R.append(row(b,me,a,tot,d_tv=metrics(a,dr)["tv"],r2=r2a))
-    c,o=graph_shapley(f,s.obs_graph(),df,F,Xe[:100],k); R+=[row(b,"Causal Shapley",c,tot,d_tv=metrics(c,dr)["tv"],r2=r2),row(b,"do-Shapley",o,tot,d_tv=metrics(o,dr)["tv"])]
+    for z,M in (("",50),(" 200 draws",200)):                     # the second line checks the number of draws
+        c,o=graph_shapley(f,s.obs_graph(),df,F,Xe[:200],k,M); R+=[row(b,"Causal Shapley"+z,c,tot,d_tv=metrics(c,dr)["tv"],r2=r2),row(b,"do-Shapley"+z,o,tot,d_tv=metrics(o,dr)["tv"])]
     return R
 def singles(g):
     N=sorted(g.nodes); L=[]
@@ -45,7 +49,7 @@ def err(motif,i,k,per=3):
     for t in ("Added","Removed","Reversed"):
         Z=[x for x in L if x[0]==t]; pick+=[Z[z] for z in r.permutation(len(Z))[:per]]
     for t,e,h in pick:
-        q={**b,"kind":t,"edge":"->".join(e),"at_y":"Y" in e}; u,o=graph_shapley(f,h,df,F,Xe[:100],k); R+=[row(q,"Causal Shapley",u,tot),row(q,"do-Shapley",o,tot),row(q,"GCM",gcm_effects(h,df,F,cache=c),tot)]
+        q={**b,"kind":t,"edge":"->".join(e),"at_y":"Y" in e}; u,o=graph_shapley(f,h,df,F,Xe[:200],k); R+=[row(q,"Causal Shapley",u,tot),row(q,"do-Shapley",o,tot),row(q,"GCM",gcm_effects(h,df,F,cache=c),tot)]
     return R
 def addon(motif,i,k,nb=3,na=3):
     s=SCM(motif,i,i%2==1); df,X,Xe,_=data(s,i,k); F=s.F; tot=np.array([s.total[j] for j in F]); g=s.obs_graph(); r=np.random.default_rng([i,k,MOTIFS.index(motif),43]); c={}; R=[]; L=singles(g); T0=metrics(gcm_effects(g,df,F,cache=c),tot)["tv"]

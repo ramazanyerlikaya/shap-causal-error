@@ -148,7 +148,9 @@ def gcm_effects(g,df,F,m=200,y="Y",cache=None):
     if cache is not None: cache[key]=out
     return out
 def causal_shapley(f,g,df,F,Xe,seed,M=50):
-    """Heskes et al. (2020): v(S)=E[f(X)|do(X_S=x_S)], sampled from the fitted GCM; symmetric weights"""
+    """Heskes et al. (2020): v(S)=E[f(X)|do(X_S=x_S)], sampled from the fitted GCM; symmetric weights.
+    First version with independent draws for every coalition (method CausalSV in main.csv). The article reports graph_shapley in extra4.py,
+    which uses the same draws for all coalitions and is therefore less noisy."""
     r=np.random.default_rng(seed); S0=fit_gcm(g,df); order=list(nx.topological_sort(g)); n=len(Xe)*M; d=len(F); v=np.empty((2**d,len(Xe)))
     res={}
     for x in order:
