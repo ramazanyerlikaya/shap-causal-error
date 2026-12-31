@@ -1,0 +1,16 @@
+"""Statistics of the thirteenth revision: RESIT in the main tables, both test levels, mediation without actionable mediators, number of Monte Carlo draws,
+kernel PC on linear and nonlinear SCMs, light tunnel against SHAP for additive splines."""
+import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from extra2 import *; import json; pd.set_option("display.width",220); R=RES; K=["motif","scm"]; J=lambda t:np.array(json.loads(t))
+def ci(v): r=np.random.default_rng(0); v=np.asarray(v); return np.quantile(v[r.integers(0,len(v),(5000,len(v)))].mean(1),[.025,.975]).round(3).tolist()
+m=pd.read_csv(R+"main.csv"); m=m[m.n==1000]; T={(a,b):J(t) for a,b,t in zip(m.motif,m.scm,m.truth)}; tr=m[m.method=="GCM-true"].set_index(K+["seed"]).attr; sh=m[m.method=="SHAP-int"].set_index(K+["seed"]).tv
+r=pd.read_csv(R+"resit.csv"); print("== RESIT by test level and linearity"); print(r.groupby(["alpha","nonlinear"])[["tv","mae","shd"]].mean().round(3).to_string())
+q=r[r.alpha==.01].copy(); ks=list(zip(q.motif,q.scm,q.seed)); q["rmse"]=[np.sqrt(((J(a)-T[k[:2]])**2).mean()) for a,k in zip(q.attr,ks)]; q["delta"]=[np.abs(J(a)-J(tr[k])).sum()/J(tr[k]).sum() for a,k in zip(q.attr,ks)]; q["wins"]=[t<sh[k] for t,k in zip(q.tv,ks)]; q["d"]=[t-sh[k] for t,k in zip(q.tv,ks)]
+w=pd.read_csv(R+"resit_regret.csv"); sw=w.set_index(K+["seed"]).sign_wrong; c={}
+for k in T: t=true_curves(SCM(k[0],k[1],k[1]%2==1)); c[k]=np.abs(t[:,1]-t[:,0])>.1
+q["zero"]=[np.mean(J(a)[c[k[:2]]]==0) for a,k in zip(q.attr,ks)]; q["wrong"]=[sw[k] for k in ks]; q["regret"]=w.set_index(K+["seed"]).regret.loc[ks].to_numpy()
+v=q.groupby(K)[["tv","d","mae","rmse","regret","zero","wrong","wins"]].mean(); print("== RESIT, all 300 SCMs"); print(v.mean().round(3).to_dict(),{x:ci(v[x]) for x in("tv","d","regret")}); print({a:(round(v.tv.loc[a].mean(),3),ci(v.tv.loc[a])) for a in MOTIFS}); print(q.groupby("seed")[["shd","f1","delta","tv"]].mean().agg(["mean","std"]).round(3).to_string())
+u=pd.read_csv(R+"upstream.csv").groupby(["method","scm"])[["regret_all","regret_upstream","chance_upstream"]].mean(); print("== mediation motif, interventions on X1, X2 and N only"); print(u.groupby("method").mean().round(3).to_string()); print({a:ci(u.loc[a].regret_upstream) for a in u.index.levels[0]})
+print("== number of draws"); print(pd.read_csv(R+"mc.csv").groupby(["m","kind"])[["prop","tv"]].mean().round(3).to_string()); print("== kernel PC"); print(pd.read_csv(R+"kci.csv").groupby(["nonlinear","method"]).tv.mean().round(3).to_string())
+G=["target","sensor","seed"]; t=pd.read_csv(R+"tunnel_models.csv"); t=t[t.cond=="sensors"].pivot_table(index=G,columns="model",values="tv"); h=pd.read_csv(R+"chamber.csv"); h=h[h.cond=="sensors"]; z=h[h.kind.isna()].pivot_table(index=G,columns="method",values="tv"); print("== light tunnel with sensors: mean TV, wins against SHAP for splines and for boosting"); print({x:(round(z[x].mean(),3),int((z[x]<t["additive splines"].loc[z.index]).sum()),int((z[x]<t["boosting"].loc[z.index]).sum())) for x in z})
+e=h[h.kind.notna()].copy(); e["shap_better"]=e.tv>t["additive splines"].loc[pd.MultiIndex.from_frame(e[G])].to_numpy(); print(e.groupby(["kind","at_y"])[["tv","shap_better"]].mean().round(3).to_string())
