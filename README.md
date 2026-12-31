@@ -56,7 +56,7 @@ The last two commands stop if `res/` contains result files, so that stored resul
 | Text: wrong edges by motif, linear and nonlinear SCMs, number of Shapley draws | - | edge_errors.csv, main.csv, base.csv | rev10_stats.py |
 
 `rev6_stats.py` computes the two parts of the TV distance, the ratio of the distances to total and direct effects, and the gains and losses of GES.
-`Graf_hatasi_deneyi.ipynb` is a commented Colab version of the single-edge experiment (in Turkish). `edge_errors.py` runs the same code at full size.
+`graph_error_experiment.ipynb` is a commented Colab version of the single-edge experiment. `edge_errors.py` runs the same code at full size.
 
 ## Comparison with gCastle
 `exp/check_notears.py` compares our `notears()` with the `Notears` class of gCastle 1.0.4. It needs PyTorch and is therefore not part of `run_all.py`.
