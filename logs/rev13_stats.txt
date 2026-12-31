@@ -1,0 +1,49 @@
+== RESIT by test level and linearity
+                    tv    mae    shd
+alpha nonlinear                     
+0.01  0          0.234  0.071  2.344
+      1          0.153  0.046  1.907
+0.05  0          0.235  0.072  2.487
+      1          0.152  0.046  2.020
+== RESIT, all 300 SCMs
+{'tv': 0.194, 'd': -0.025, 'mae': 0.059, 'rmse': 0.092, 'regret': 0.089, 'zero': 0.161, 'wrong': 0.003, 'wins': 0.646} {'tv': [0.17, 0.22], 'd': [-0.052, 0.005], 'regret': [0.069, 0.11]}
+{'direct': (np.float64(0.141), [0.104, 0.184]), 'confounding': (np.float64(0.15), [0.093, 0.217]), 'latent': (np.float64(0.312), [0.265, 0.364]), 'mediation': (np.float64(0.138), [0.094, 0.191]), 'collider': (np.float64(0.214), [0.149, 0.283]), 'mixed': (np.float64(0.207), [0.142, 0.28])}
+        shd     f1  delta     tv
+mean  2.126  0.769  0.222  0.194
+std   0.085  0.007  0.002  0.007
+== mediation motif, interventions on X1, X2 and N only
+           regret_all  regret_upstream  chance_upstream
+method                                                 
+GCM-GES         0.111            0.101             0.69
+GCM-PC          0.075            0.054             0.69
+GCM-true        0.003            0.001             0.69
+SHAP-cond       0.065            0.038             0.69
+SHAP-int        0.070            0.142             0.69
+{'GCM-GES': [0.062, 0.146], 'GCM-PC': [0.028, 0.083], 'GCM-true': [0.0, 0.004], 'SHAP-cond': [0.019, 0.06], 'SHAP-int': [0.081, 0.211]}
+== number of draws
+              prop     tv
+m    kind                
+200  Added   0.083  0.063
+     Repeat  0.049  0.042
+500  Added   0.056  0.055
+     Repeat  0.031  0.039
+1000 Added   0.042  0.050
+     Repeat  0.022  0.039
+4000 Added   0.030  0.047
+     Repeat  0.011  0.038
+== kernel PC
+nonlinear  method      
+0          PC, Fisher z    0.320
+           PC, kernel      0.337
+1          PC, Fisher z    0.325
+           PC, kernel      0.261
+== light tunnel with sensors: mean TV, wins against SHAP for splines and for boosting
+{'Causal Shapley': (np.float64(0.12), 3, 72), 'GCM-GES': (np.float64(0.029), 63, 72), 'GCM-LiNGAM': (np.float64(0.072), 55, 64), 'GCM-NOTEARS': (np.float64(0.988), 0, 0), 'GCM-PC': (np.float64(0.287), 0, 13), 'GCM-RESIT': (np.float64(0.927), 0, 0), 'GCM-true': (np.float64(0.02), 64, 72), 'SHAP-cond': (np.float64(0.419), 0, 0), 'SHAP-int': (np.float64(0.21), 0, 0), 'do-Shapley': (np.float64(0.013), 72, 72)}
+                   tv  shap_better
+kind     at_y                     
+Added    False  0.018        0.052
+         True   0.037        0.278
+Removed  False  0.020        0.111
+         True   0.333        1.000
+Reversed False  0.120        0.850
+         True   0.333        1.000
