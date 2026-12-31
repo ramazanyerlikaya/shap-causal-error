@@ -21,16 +21,16 @@ mixed        0.3005  0.2636  0.0369
 confounding ratio 2.105 [1.914 2.302] closer to direct 49 ties 1 more than twice 25
 mediation ratio 2.486 [2.275 2.699] closer to direct 50 ties 0 more than twice 36
 == direct motif, one wrong edge
-              graphs    true  changed    shap  wins
-hata                                               
-Ekleme          3300  0.0258   0.0313  0.0415  2374
-Silme            600  0.0258   0.2500  0.0415     0
-Ters çevirme     600  0.0258   0.2500  0.0415     0
-SCM means               tv_dogru      tv  tv_shap
-hata                                   
-Ekleme          0.0258  0.0313   0.0415
-Silme           0.0258  0.2500   0.0415
-Ters çevirme    0.0258  0.2500   0.0415
+          graphs    true  changed    shap  wins
+kind                                           
+Added       3300  0.0258   0.0313  0.0415  2374
+Removed      600  0.0258   0.2500  0.0415     0
+Reversed     600  0.0258   0.2500  0.0415     0
+SCM means           tv_true      tv  tv_shap
+kind                              
+Added      0.0258  0.0313   0.0415
+Removed    0.0258  0.2500   0.0415
+Reversed   0.0258  0.2500   0.0415
 added better than SHAP in SCMs 47
 == GES against interventional SHAP
 wins 576 mean advantage 0.1262 losses 324 mean disadvantage 0.1955 ties 0

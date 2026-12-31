@@ -62,12 +62,12 @@ b
 5.0   0.696       0.524          0.536     0.117         0.183            0.173       0.361
 6.0   0.776       0.626          0.689     0.076         0.126            0.104       0.399
 == added edges by motif
-direct {'tv_dogru': 0.0258, 'tv': 0.0313} (0.0054, [0.0042, 0.0066], 'p=2.5e-10', 'n=50')
-confounding {'tv_dogru': 0.0289, 'tv': 0.0403} (0.0114, [0.0101, 0.0126], 'p=1.8e-15', 'n=50')
-latent {'tv_dogru': 0.1232, 'tv': 0.1325} (0.0093, [0.0071, 0.0114], 'p=4.3e-10', 'n=50')
-mediation {'tv_dogru': 0.0276, 'tv': 0.0347} (0.0072, [0.0062, 0.0082], 'p=1.2e-14', 'n=50')
-collider {'tv_dogru': 0.0184, 'tv': 0.0308} (0.0124, [0.0116, 0.0132], 'p=1.8e-15', 'n=50')
-mixed {'tv_dogru': 0.0236, 'tv': 0.038} (0.0144, [0.0116, 0.0175], 'p=1.5e-09', 'n=50')
+direct {'tv_true': 0.0258, 'tv': 0.0313} (0.0054, [0.0042, 0.0066], 'p=2.5e-10', 'n=50')
+confounding {'tv_true': 0.0289, 'tv': 0.0403} (0.0114, [0.0101, 0.0126], 'p=1.8e-15', 'n=50')
+latent {'tv_true': 0.1232, 'tv': 0.1325} (0.0093, [0.0071, 0.0114], 'p=4.3e-10', 'n=50')
+mediation {'tv_true': 0.0276, 'tv': 0.0347} (0.0072, [0.0062, 0.0082], 'p=1.2e-14', 'n=50')
+collider {'tv_true': 0.0184, 'tv': 0.0308} (0.0124, [0.0116, 0.0132], 'p=1.8e-15', 'n=50')
+mixed {'tv_true': 0.0236, 'tv': 0.038} (0.0144, [0.0116, 0.0175], 'p=1.5e-09', 'n=50')
 == protein data, top-1 on nonzero fits
                top1   even  fits
 method                          
@@ -300,7 +300,7 @@ Fisher run equals n.csv True
 linear kernel minus Fisher TV (0.017, [-0.004, 0.037], 'p=0.022', 'n=150') SHD (0.293, [0.156, 0.433], 'p=1.4e-05', 'n=150') kernel minus SHAP (0.104, [0.072, 0.138], 'p=1.9e-07', 'n=150')
 nonlinear kernel minus Fisher TV (-0.065, [-0.099, -0.033], 'p=0.004', 'n=150') SHD (-0.549, [-0.787, -0.327], 'p=2.4e-05', 'n=150') kernel minus SHAP (0.035, [0.006, 0.066], 'p=0.053', 'n=150')
 == removal against reversal of the same edge
-raw means {'Ekleme': 0.05125, 'Silme': 0.23951, 'Ters çevirme': 0.29459} SHAP 0.21854
+raw means {'Added': 0.05125, 'Removed': 0.23951, 'Reversed': 0.29459} SHAP 0.21854
 removals 4437 pairs 3780 paired difference (0.042, [0.036, 0.048], 'p=4.1e-34', 'n=300')
 SCMs: equal 102 {'collider': 0, 'confounding': 0, 'direct': 50, 'latent': 50, 'mediation': 0, 'mixed': 2} reversal worse 194 better 4 smallest nonzero 0.00016
 zero handling {'wilcox': '4.1e-34', 'pratt': '4.7e-40'}
