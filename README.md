@@ -17,7 +17,7 @@ Code, data and results for the article "When Do SHAP Values Mislead Causally? A 
 ## Usage
     python run_all.py --stats    # statistics, tables and figures from the stored results (about two minutes)
     python run_all.py --quick    # small trial run with 4 models per motif (about 25 minutes on 2 cores)
-    python run_all.py            # all experiments at full size (estimated 6-7 hours on 2 cores)
+    python run_all.py            # all experiments at full size (estimated 7-8 hours on 2 cores)
 
 The last two commands stop if `res/` contains result files, so that stored results cannot hide an error. Move the folder first. Number of processes: `JOBS=4 python run_all.py`.
 
@@ -30,12 +30,12 @@ The last two commands stop if `res/` contains result files, so that stored resul
 | Table 6 | extra2.py hide, extra3.py hide3, extra4.py pick | hide.csv, hide3.csv, pick.csv | rev2b_stats.py, rev3_stats.py, rev7_stats.py |
 | Table 7 | extra.py coll | coll.csv | rev2b_stats.py |
 | Tables 8, 9 | extra.py sign, extra4.py base | sign.csv, base.csv | extra_stats.py, rev7_stats.py |
-| Table 10, Fig. 3 | edge_errors.py, extra.py multi | edge_errors.csv, multi.csv, fig3.csv | rev3_stats.py, extra_stats.py, figures.py |
+| Table 10, Fig. 3 | edge_errors.py, extra7.py edges (MAE, regret), extra.py multi | edge_errors.csv, edges_crn.csv, multi.csv, fig3.csv | rev3_stats.py, rev12_stats.py, extra_stats.py, figures.py |
 | Table 11 | extra4.py err | err.csv | rev7_stats.py |
-| Table 12, Fig. 4 | run.py main | main.csv | analyze.py, figures.py |
-| Table 13 | errtypes.py | errtypes.csv | restats.py, rev7_stats.py |
-| Table 14 | chamber.py (needs the light-tunnel data, see `data/README.md`) | chamber.csv, chamber_checks.csv, chamber_colors.csv, chamber_reverse.csv | rev9_stats.py |
-| Table 15 | sachs.py, sachs2.py | sachs.csv, sachs2.csv | rev3_stats.py, rev7_stats.py |
+| Table 12, Fig. 4 | run.py main | main.csv | analyze.py, rev12_stats.py, figures.py |
+| Text: regression on the types of error | errtypes.py | errtypes.csv | restats.py, rev7_stats.py |
+| Table 13 | chamber.py (needs the light-tunnel data, see `data/README.md`) | chamber.csv, chamber_checks.csv, chamber_colors.csv, chamber_reverse.csv | rev9_stats.py |
+| Text: protein data | sachs.py, sachs2.py | sachs.csv, sachs2.csv | rev3_stats.py, rev7_stats.py |
 | Fig. 1 | - | - | fig_design.py |
 | Fig. 5 | run.py n, sigma, alpha | n.csv, sigma.csv, alpha.csv | analyze.py |
 | Text: edge added to a wrong graph | extra4.py addon | addon.csv | rev7_stats.py |
@@ -44,6 +44,11 @@ The last two commands stop if `res/` contains result files, so that stored resul
 | Text: RESIT | extra5.py resit | resit.csv | rev8_stats.py |
 | Text: single DAGs of PC and GES | extra5.py dags | dags.csv | rev8_stats.py |
 | Text: refutation tests | refute.py, extra6.py refgcm | refute.csv, refgcm.csv | rev10_stats.py, rev11_stats.py |
+| Text: conditional SHAP with a second estimator, regret of RESIT | extra7.py cond, resitreg | cond_check.csv, resit_regret.csv | rev12_stats.py |
+| Text: light tunnel with three predictive models | extra7.py tunnel (needs the light-tunnel data) | tunnel_models.csv | rev12_stats.py |
+| RESIT rows of Tables 2, 8, 12 | extra5.py resit, extra7.py resitreg | resit.csv, resit_regret.csv | rev13_stats.py |
+| Text: mediation without actionable mediators | extra8.py | upstream.csv | rev13_stats.py |
+| Text: number of draws, light tunnel against SHAP for splines | extra.py mc, extra7.py tunnel | mc.csv, tunnel_models.csv, chamber.csv | rev13_stats.py |
 | Text: FCI | extra6.py fci | fci.csv | rev11_stats.py |
 | Text: second estimate of the light-tunnel effects, linearity | extra6.py truthcheck (needs the light-tunnel data) | truthcheck.csv, tunnel_linear.csv | rev11_stats.py |
 | Text: data sets without any effect, types of discovery error, interactions and direct effects | - | main.csv, errtypes.csv, chamber.csv, inter.csv, inter2.csv | rev11_stats.py |
