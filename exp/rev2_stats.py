@@ -21,15 +21,15 @@ print(u.groupby("method")[["sign_ok","sign_wrong","zero"]].mean().round(3).to_st
 w=u.pivot(index=["motif","scm"],columns="method",values="regret")
 for k in("GCM-GES","GCM-PC","GCM-LiNGAM","SHAP-cond","GCM-true"): print("regret SHAP-int minus",k,pr(w["SHAP-int"]-w[k]))
 for mo in("confounding","latent","mediation"): print(mo,"int-cond",pr((w["SHAP-int"]-w["SHAP-cond"]).loc[mo]),"int-GES",pr((w["SHAP-int"]-w["GCM-GES"]).loc[mo]))
-print("== edge errors versus SHAP"); S=pd.read_csv(R+"edge_errors.csv"); K=["motif","model"]; EN={"Ekleme":"Added","Silme":"Removed","Ters çevirme":"Reversed"}; S=S[S.ok.notna()].copy(); S["kind"]=S.hata.map(EN); S["d"]=S.tv-S.tv_shap; S["ek"]=S.tv-S.tv_dogru
-P=S.groupby(K+["kind"]).d.mean().unstack(); pv=[wilcoxon(P[k]).pvalue for k in EN.values()]; h=multipletests(pv,method="holm")[1]
-for k,x in zip(EN.values(),h): print(k,round(P[k].mean(),3),ci(P[k]),f"Holm {x:.1g}","share of SCMs worse",(P[k]>0).mean().round(3))
+print("== edge errors versus SHAP"); S=pd.read_csv(R+"edge_errors.csv"); K=["motif","model"]; KINDS=["Added","Removed","Reversed"]; S=S[S.edge.notna()].copy(); S["d"]=S.tv-S.tv_shap; S["extra"]=S.tv-S.tv_true
+P=S.groupby(K+["kind"]).d.mean().unstack(); pv=[wilcoxon(P[k]).pvalue for k in KINDS]; h=multipletests(pv,method="holm")[1]
+for k,x in zip(KINDS,h): print(k,round(P[k].mean(),3),ci(P[k]),f"Holm {x:.1g}","share of SCMs worse",(P[k]>0).mean().round(3))
 print(P.groupby("motif").mean().loc[MO].round(3).to_string())
-print("== place, paired within SCM"); S["pos"]=np.where(S.ok.str.endswith("->Y"),"into",np.where(S.ok.str.startswith("Y->"),"out","else")); S["y"]=S.pos!="else"
-for k in EN.values():
-    x=S[S.kind==k].groupby(K+["y"]).ek.mean().unstack(); z=x.dropna(); print(k,"SCMs touch",x[True].notna().sum(),"elsewhere",x[False].notna().sum(),"both",len(z),"touch",z[True].mean().round(3),"else",z[False].mean().round(3),"diff",pr(z[True]-z[False]))
-    p=S[S.kind==k].groupby(K+["pos"]).ek.mean().unstack(); print("   ",p.mean().round(3).to_dict(),p.notna().sum().to_dict())
-print("== same edge removed and reversed"); a=S[S.kind=="Removed"].merge(S[S.kind=="Reversed"],on=K+["tekrar","ok"],suffixes=("_r","_v")); a["dd"]=a.tv_v-a.tv_r; z=a.groupby(K)[["tv_r","tv_v","dd"]].mean(); print(len(a),len(z),z.mean().round(3).to_dict(),pr(z.dd)); print(z.groupby("motif").dd.mean().round(3).to_dict()); nr=S[S.kind=="Removed"].merge(a[K+["tekrar","ok"]],on=K+["tekrar","ok"],how="left",indicator=True); print("removed edges not reversible",(nr._merge=="left_only").sum())
+print("== place, paired within SCM"); S["pos"]=np.where(S.edge.str.endswith("->Y"),"into",np.where(S.edge.str.startswith("Y->"),"out","else")); S["y"]=S.pos!="else"
+for k in ["Added","Removed","Reversed"]:
+    x=S[S.kind==k].groupby(K+["y"]).extra.mean().unstack(); z=x.dropna(); print(k,"SCMs touch",x[True].notna().sum(),"elsewhere",x[False].notna().sum(),"both",len(z),"touch",z[True].mean().round(3),"else",z[False].mean().round(3),"diff",pr(z[True]-z[False]))
+    p=S[S.kind==k].groupby(K+["pos"]).extra.mean().unstack(); print("   ",p.mean().round(3).to_dict(),p.notna().sum().to_dict())
+print("== same edge removed and reversed"); a=S[S.kind=="Removed"].merge(S[S.kind=="Reversed"],on=K+["seed","edge"],suffixes=("_r","_v")); a["dd"]=a.tv_v-a.tv_r; z=a.groupby(K)[["tv_r","tv_v","dd"]].mean(); print(len(a),len(z),z.mean().round(3).to_dict(),pr(z.dd)); print(z.groupby("motif").dd.mean().round(3).to_dict()); nr=S[S.kind=="Removed"].merge(a[K+["seed","edge"]],on=K+["seed","edge"],how="left",indicator=True); print("removed edges not reversible",(nr._merge=="left_only").sum())
 print("== multi denominators"); a=pd.read_csv(R+"multi.csv"); g=a.groupby(["kind","k"]); print(pd.DataFrame(dict(graphs=g.size(),sets=a.drop_duplicates(["kind","k","motif","scm","seed"]).groupby(["kind","k"]).size(),scms=a.drop_duplicates(["kind","k","motif","scm"]).groupby(["kind","k"]).size())).to_string())
 print("== zero vectors"); e=e.assign(z=e["empty"].astype(bool)); print(e.groupby("method").z.agg(["sum","size"]).T.to_string())
 c=pd.read_csv(R+"sachs.csv"); c=c[c.kind=="attr"]; print("sachs zero",c.groupby("method")["empty"].agg(["sum","size"]).T.to_string()); print(c.groupby("method").apply(lambda q:q[q["empty"]>0][["seed","target"]].values.tolist()).to_dict()); q=c.groupby(["method","target"]).false.apply(lambda v:v.notna().sum()).unstack(); print((q==0).sum(1).to_dict())

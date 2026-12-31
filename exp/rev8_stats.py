@@ -11,7 +11,7 @@ def pr(x,d=3): x=np.asarray(x,float); return round(float(x.mean()),d),ci(x,d),(f
 def by(u): return u.groupby(["method","motif"]).mean().unstack()[MO].assign(all=u.groupby("method").mean()).round(3).to_string()
 m=pd.read_csv(R+"main.csv"); m=m[m.n==1000]; sh=m[m.method=="SHAP-int"].set_index(K+["seed"]).tv
 print("== propagated error of added edges"); S=pd.read_csv(R+"edge_errors.csv")
-for n,x in(("added, all",S[S.hata=="Ekleme"]),("added, effects change",S[(S.hata=="Ekleme")&(S.sapma>0)]),("repeated",S[S.hata.str.startswith("Hata yok")])): u=x.groupby(["motif","model"])[["sapma","tv"]].mean(); print(n,len(x),u.mean().round(4).to_dict(),ci(u.sapma))
+for n,x in(("added, all",S[S.kind=="Added"]),("added, effects change",S[(S.kind=="Added")&(S.delta>0)]),("repeated",S[S.kind.str.startswith("No error")])): u=x.groupby(["motif","model"])[["delta","tv"]].mean(); print(n,len(x),u.mean().round(4).to_dict(),ci(u.delta))
 print("== RESIT"); b=pd.read_csv(R+"resit.csv"); b["s"]=sh.loc[pd.MultiIndex.from_frame(b[K+["seed"]])].to_numpy(); b["w"]=b.tv<b.s
 print(b.groupby(["alpha","nonlinear"])[["shd","f1","tv","mae","w","empty","s"]].mean().round(3).to_string()); print(b.groupby("alpha")[["shd","f1","tv","mae","w","empty"]].mean().round(3).to_string()); print(b.groupby(["alpha","nonlinear","motif"]).tv.mean().unstack()[MO].round(3).to_string()); print(b.groupby(["alpha","nonlinear","motif"]).shd.mean().unstack()[MO].round(2).to_string()); print(b.groupby(["alpha","nonlinear","noise"])[["shd","tv","w"]].mean().unstack().round(3).to_string())
 G=m[m.method.isin(["GCM-GES","GCM-PC"])].pivot(index=K+["seed"],columns="method",values="tv")

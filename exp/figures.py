@@ -25,27 +25,27 @@ ax[1].axhline(50,color="k",ls=":",lw=.7); ax[1].set(xlabel="SHD",ylabel="Wins ag
 for a in ax: a.set_xticks([0,2,4,6],["0","2","4","6+"])
 fig.savefig(F+"shd.pdf")
 # figure: controlled errors
-S=pd.read_csv(R+"edge_errors.csv"); S["ek"]=S.tv-S.tv_dogru; HT=["Ekleme","Silme","Ters çevirme"]; EN=["Added","Removed","Reversed"]; C=["#009E73","#0072B2","#D55E00"]
-P=S.groupby(["motif","model","hata"]).tv.mean().reset_index(); b=S.groupby(["motif","model"])[["tv_dogru","tv_shap"]].mean().mean(); fig,ax=plt.subplots(1,3,figsize=(7.16,2.05),constrained_layout=True)
-for i,(h,c) in enumerate(zip(HT,C)): x=P[P.hata==h].tv; lo,hi=ci(x); ax[0].bar(i,x.mean(),.6,color=c); ax[0].plot([i,i],[lo,hi],"k",lw=.8); ax[0].text(i,hi+.007,f"{x.mean():.3f}",ha="center",fontsize=6.5)
+S=pd.read_csv(R+"edge_errors.csv"); S["extra"]=S.tv-S.tv_true; HT=["Added","Removed","Reversed"]; EN=["Added","Removed","Reversed"]; C=["#009E73","#0072B2","#D55E00"]
+P=S.groupby(["motif","model","kind"]).tv.mean().reset_index(); b=S.groupby(["motif","model"])[["tv_true","tv_shap"]].mean().mean(); fig,ax=plt.subplots(1,3,figsize=(7.16,2.05),constrained_layout=True)
+for i,(h,c) in enumerate(zip(HT,C)): x=P[P.kind==h].tv; lo,hi=ci(x); ax[0].bar(i,x.mean(),.6,color=c); ax[0].plot([i,i],[lo,hi],"k",lw=.8); ax[0].text(i,hi+.007,f"{x.mean():.3f}",ha="center",fontsize=6.5)
 ax[0].set_xticks(range(3),EN); ax[0].set(ylabel="TV distance",ylim=(0,.36),title="(a) One error"); # panel (b): only SCMs in which both places occur
-Q=S[S.ok.notna()].groupby(["motif","model","hata","Y_oku"]).ek.mean().unstack().dropna().stack().rename("ek").reset_index()
+Q=S[S.edge.notna()].groupby(["motif","model","kind","at_y"]).extra.mean().unstack().dropna().stack().rename("extra").reset_index()
 for k,(fl,c,l) in enumerate([(True,"#1F4E79","Touches $Y$"),(False,"#A9C4DE","Elsewhere")]):
-    for i,h in enumerate(HT): x=Q[(Q.hata==h)&(Q.Y_oku==fl)].ek; lo,hi=ci(x); X=i+(k-.5)*.38; ax[1].bar(X,x.mean(),.36,color=c,label=l if i==0 else None); ax[1].plot([X,X],[lo,hi],"k",lw=.8)
+    for i,h in enumerate(HT): x=Q[(Q.kind==h)&(Q.at_y==fl)].extra; lo,hi=ci(x); X=i+(k-.5)*.38; ax[1].bar(X,x.mean(),.36,color=c,label=l if i==0 else None); ax[1].plot([X,X],[lo,hi],"k",lw=.8)
 ax[1].set_xticks(range(3),EN); ax[1].set(ylabel="Increase in TV distance",ylim=(0,.52),title="(b) Place of the error"); ax[1].legend(fontsize=6.5,loc="upper left")
 a=pd.read_csv(R+"multi.csv").groupby(["motif","scm","kind","k"]).tv.mean().reset_index()
 for h,c,mk in zip(EN,C,"osD"): g=[a[(a.kind==h)&(a.k==k)].tv for k in(1,2,3)]; y=[x.mean() for x in g]; I=np.array([ci(x) for x in g]).T; ax[2].errorbar([1,2,3],y,yerr=[y-I[0],I[1]-y],color=c,marker=mk,ms=3.5,lw=1.2,capsize=2,label=h)
 ax[2].set_xticks([1,2,3]); ax[2].set(xlabel="Errors of the same type (SHD)",ylabel="TV distance",ylim=(0,.82),title="(c) Number of errors"); ax[2].legend(fontsize=6.5,loc="upper left")
-for x in(ax[0],ax[2]): x.axhline(b.tv_shap,color="#555",ls="--",lw=.8); x.axhline(b.tv_dogru,color="k",ls=":",lw=.8)
+for x in(ax[0],ax[2]): x.axhline(b.tv_shap,color="#555",ls="--",lw=.8); x.axhline(b.tv_true,color="k",ls=":",lw=.8)
 ax[2].text(3.05,b.tv_shap+.012,"Int. SHAP",fontsize=6,ha="right"); ax[0].text(-.35,b.tv_shap+.005,"Int. SHAP",fontsize=6.2)
 for x in ax: x.title.set_fontsize(7.5)
 fig.savefig(F+"edges.pdf")
 
-rows=[dict(panel="a",kind=h,group="all",x=1,scms=len(q:=P[P.hata==h]),mean=q.tv.mean(),lo=ci(q.tv)[0],hi=ci(q.tv)[1]) for h in HT]
-rows+=[dict(panel="b",kind=h,group="touches Y" if fl else "elsewhere",x=1,scms=len(q:=Q[(Q.hata==h)&(Q.Y_oku==fl)]),mean=q.ek.mean(),lo=ci(q.ek)[0],hi=ci(q.ek)[1]) for h in HT for fl in(True,False)]
+rows=[dict(panel="a",kind=h,group="all",x=1,scms=len(q:=P[P.kind==h]),mean=q.tv.mean(),lo=ci(q.tv)[0],hi=ci(q.tv)[1]) for h in HT]
+rows+=[dict(panel="b",kind=h,group="touches Y" if fl else "elsewhere",x=1,scms=len(q:=Q[(Q.kind==h)&(Q.at_y==fl)]),mean=q.extra.mean(),lo=ci(q.extra)[0],hi=ci(q.extra)[1]) for h in HT for fl in(True,False)]
 rows+=[dict(panel="c",kind=h,group="all",x=k,scms=len(q:=a[(a.kind==h)&(a.k==k)]),mean=q.tv.mean(),lo=ci(q.tv)[0],hi=ci(q.tv)[1]) for h in EN for k in(1,2,3)]
 T3=pd.DataFrame(rows).replace(dict(zip(HT,EN))); T3.to_csv(R+"fig3.csv",index=False); print(T3.round(4).to_string())
-g=T3[T3.panel=="b"]; k=lambda h,fl:set(map(tuple,Q[(Q.hata==h)&(Q.Y_oku==fl)][["motif","model"]].to_numpy())); assert all(k(h,True)==k(h,False) for h in HT), "panel (b) must use the same SCMs in both groups"
+g=T3[T3.panel=="b"]; k=lambda h,fl:set(map(tuple,Q[(Q.kind==h)&(Q.at_y==fl)][["motif","model"]].to_numpy())); assert all(k(h,True)==k(h,False) for h in HT), "panel (b) must use the same SCMs in both groups"
 d=pd.read_csv(R+"direct_total.csv"); fig,ax=plt.subplots(figsize=(3.5,1.9),constrained_layout=True)
 for i,(k,c,l) in enumerate((("SHAP-int","#D55E00","Interventional SHAP"),("SHAP-cond","#E69F00","Conditional SHAP"),("GCM-true","#0072B2","GCM (true graph)"))):
     q=d[d.method==k].set_index("motif").loc[MO]; x=np.arange(6)+(i-1)*.22; ax.errorbar(x,q.d,yerr=[(q.d-q.lo).clip(lower=0),(q.hi-q.d).clip(lower=0)],fmt="osD"[i],ms=3.5,color=c,capsize=2,lw=1,label=l)
