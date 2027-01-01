@@ -1,0 +1,52 @@
+== regret minus regret of interventional SHAP
+GCM-PC all motifs 0.0374 [0.011, 0.064] by motif {'collider': 0.141, 'confounding': -0.003, 'direct': 0.004, 'latent': 0.02, 'mediation': 0.005, 'mixed': 0.058}
+   without the collider motif 0.0166 [-0.004, 0.037]
+GCM-GES all motifs -0.0155 [-0.042, 0.011] by motif {'collider': -0.16, 'confounding': -0.004, 'direct': 0.0, 'latent': 0.011, 'mediation': 0.039, 'mixed': 0.021}
+   without the collider motif 0.0134 [-0.005, 0.033]
+== correct sign, mean over data sets 0.9453
+== absolute change of the TV distance after one wrong edge
+Causal Shapley kind_x                             
+Added     2700  0.0040  0.1200    4
+Removed   2700  0.0112  0.2148  206
+Reversed  2700  0.0277  0.2333  473
+GCM kind_x                              
+Added     2700  0.0138  0.1783   155
+Removed   2700  0.2031  0.9985  2028
+Reversed  2700  0.2521  0.9978  2561
+do-Shapley kind_x                              
+Added     2700  0.0053  0.1288    16
+Removed   2700  0.1857  0.9612  1917
+Reversed  2700  0.2127  0.9555  2318
+== light tunnel: TV, share of features without effect, regret
+                            tv   false  regret
+cond    method                                
+causes  Causal Shapley  0.0260  0.0171     NaN
+        GCM-GES         0.0306  0.0000  0.0000
+        GCM-LiNGAM      0.0851  0.0000  0.0552
+        GCM-NOTEARS     1.0000     NaN  1.1133
+        GCM-PC          0.0306  0.0000  0.0000
+        GCM-RESIT       0.5303  0.0000  0.3582
+        GCM-true        0.0296  0.0000  0.0000
+        SHAP-cond       0.0351  0.0238  0.0000
+        SHAP-int        0.0247  0.0170  0.0000
+        do-Shapley      0.0168  0.0000     NaN
+hidden  Causal Shapley  0.6964  0.6964     NaN
+        GCM-GES         0.5814  0.5814  0.5830
+        GCM-LiNGAM      0.1678  0.1518  0.1819
+        GCM-NOTEARS     0.8349  0.5667  0.5458
+        GCM-PC          0.6229  0.5119  0.4847
+        GCM-RESIT       0.8678  0.8139  0.5960
+        GCM-true        0.0231  0.0000  0.0000
+        SHAP-cond       0.7321  0.7321  0.6574
+        SHAP-int        0.7624  0.7624  0.6574
+        do-Shapley      0.0107  0.0000     NaN
+sensors Causal Shapley  0.1205  0.1202     NaN
+        GCM-GES         0.0294  0.0140  0.0000
+        GCM-LiNGAM      0.0724  0.0290  0.0561
+        GCM-NOTEARS     0.9883  0.9716  1.1471
+        GCM-PC          0.2868  0.1513  0.0958
+        GCM-RESIT       0.9272  0.8488  1.1021
+        GCM-true        0.0199  0.0000  0.0000
+        SHAP-cond       0.4189  0.4189  0.0628
+        SHAP-int        0.2105  0.2102  0.0153
+        do-Shapley      0.0134  0.0000     NaN
