@@ -50,6 +50,7 @@ The last two commands stop if `res/` contains result files, so that stored resul
 | Text: mediation without actionable mediators | extra8.py | upstream.csv | rev13_stats.py |
 | Text: number of draws, light tunnel against SHAP for splines | extra.py mc, extra7.py tunnel | mc.csv, tunnel_models.csv, chamber.csv | rev13_stats.py |
 | Text: edges added into Y, sample size without the collider motif, RESIT tests per motif | extra7.py edges, run.py, extra5.py resit | edges_crn.csv, main.csv, n.csv, resit.csv | rev14_stats.py |
+| Text: regret of PC and GES against SHAP, change of the Shapley values after one wrong edge, share of the sensors | extra.py sign, extra4.py err, chamber.py | sign.csv, err.csv, chamber.csv | rev15_stats.py |
 | Text: FCI | extra6.py fci | fci.csv | rev11_stats.py |
 | Text: second estimate of the light-tunnel effects, linearity | extra6.py truthcheck (needs the light-tunnel data) | truthcheck.csv, tunnel_linear.csv | rev11_stats.py |
 | Text: data sets without any effect, types of discovery error, interactions and direct effects | - | main.csv, errtypes.csv, chamber.csv, inter.csv, inter2.csv | rev11_stats.py |
