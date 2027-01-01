@@ -1,0 +1,123 @@
+== RESIT and interventional SHAP by motif
+mae RESIT [0.048, 0.046, 0.091, 0.051, 0.055, 0.062] without collider 0.06 SHAP [0.024, 0.077, 0.077, 0.102, 0.143, 0.122]
+   difference -0.032 [-0.04, -0.023] without collider -0.021 [-0.03, -0.012]
+   by motif {'direct': (np.float64(0.024), [0.014, 0.035]), 'confounding': (np.float64(-0.03), [-0.046, -0.013]), 'latent': (np.float64(0.014), [0.004, 0.024]), 'mediation': (np.float64(-0.051), [-0.068, -0.033]), 'collider': (np.float64(-0.088), [-0.11, -0.066]), 'mixed': (np.float64(-0.06), [-0.085, -0.035])}
+regret RESIT [0.023, 0.086, 0.105, 0.053, 0.148, 0.118] without collider 0.077 SHAP [0.008, 0.108, 0.043, 0.07, 0.334, 0.142]
+   difference -0.029 [-0.058, 0.001] without collider 0.003 [-0.024, 0.029]
+   by motif {'direct': (np.float64(0.015), [0.002, 0.032]), 'confounding': (np.float64(-0.021), [-0.086, 0.051]), 'latent': (np.float64(0.061), [0.029, 0.096]), 'mediation': (np.float64(-0.018), [-0.065, 0.028]), 'collider': (np.float64(-0.186), [-0.299, -0.073]), 'mixed': (np.float64(-0.025), [-0.117, 0.067])}
+== all four 10800 graphs, correct 0.192
+     graphs   wins     tv
+shd                      
+0.0    2073  0.921  0.025
+1.0     482  0.876  0.089
+2.0    2124  0.625  0.185
+3.0    1146  0.386  0.343
+4.0    1397  0.158  0.588
+5.0    1357  0.117  0.696
+6.0    1032  0.106  0.742
+7.0     594  0.052  0.791
+== without NOTEARS 8100 graphs, correct 0.251
+     graphs   wins     tv
+shd                      
+0.0    2036  0.919  0.025
+1.0     454  0.877  0.087
+2.0    1971  0.651  0.167
+3.0     830  0.473  0.264
+4.0     744  0.247  0.444
+5.0     713  0.173  0.536
+6.0     561  0.148  0.632
+7.0     352  0.085  0.682
+== protein data
+{'GES': 30.7, 'LiNGAM': 27.7, 'NOTEARS': 19.0, 'PC': 26.3}
+              false  chance  empty
+method                            
+Corr          0.633    0.59  0.000
+GCM-GES       0.742    0.59  0.100
+GCM-LiNGAM    0.551    0.59  0.000
+GCM-NOTEARS   0.694    0.59  0.067
+GCM-PC        0.708    0.59  0.200
+SHAP-cond     0.564    0.59  0.000
+SHAP-int      0.586    0.59  0.000
+SHAP-int-100  0.586    0.59  0.000
+== light tunnel, SHAP by model
+                              tv  regret
+cond    model                           
+causes  additive splines  0.0206  0.0000
+        boosting          0.0247  0.0000
+hidden  additive splines  0.7658  0.6574
+        boosting          0.7624  0.6574
+sensors additive splines  0.0593  0.0000
+        boosting          0.2105  0.0153
+splines better than boosting {'causes': 42, 'hidden': 37, 'sensors': 72}
+data sets closer than SHAP with splines
+cond            causes  hidden  sensors
+method                                 
+Causal Shapley      24      36        3
+GCM-GES             24      66       63
+GCM-LiNGAM          24      72       55
+GCM-NOTEARS          0      25        0
+GCM-PC              24      51        0
+GCM-RESIT            0      17        0
+GCM-true            10      72       64
+SHAP-cond            0      36        0
+SHAP-int            30      35        0
+do-Shapley          56      72       72
+== hidden color: share of the 72 data sets with each edge
+method                  GES  LiNGAM     PC
+current_to_Y          0.347   0.111  0.514
+Y_to_current          0.403   0.792  0.292
+current_Y_undirected  0.222   0.000  0.139
+sensor_to_Y           0.250   0.250  0.181
+Y_to_sensor           0.278   0.750  0.681
+sensor_Y_undirected   0.472   0.000  0.139
+colors_to_Y           0.903   1.472  0.431
+               size   mean
+method into_Y             
+GES    False     38  0.621
+       True      34  0.538
+LiNGAM False     52  0.022
+       True      20  0.547
+PC     False     33  0.599
+       True      39  0.643
+== refutation tests on X1, latent motif
+                   strongest   error  placebo   d_rcc  d_subset
+estimator                                                      
+GCM                     0.36  0.1856   0.0638  0.0170    0.0186
+linear regression       0.40  0.3097   0.0069  0.0001    0.0023 mean |true| {'GCM': 0.325, 'linear regression': 0.461}
+== one wrong edge, same noise draws: splines and boosting as mechanisms of the GCM
+splines 26571
+              tv     mae  regret    wins      sh
+kind                                            
+Added     0.0416  0.0190  0.0133  0.9670  0.2185
+None      0.0378  0.0175  0.0134  0.9744  0.2185
+Removed   0.2401  0.0704  0.0818  0.4210  0.2185
+Reversed  0.2941  0.0854  0.0941  0.3183  0.2185
+{'None': ([0.032, 0.043], 'minus SHAP', np.float64(-0.181), [-0.199, -0.163]), 'Added': ([0.036, 0.047], 'minus SHAP', np.float64(-0.177), [-0.195, -0.159]), 'Removed': ([0.232, 0.248], 'minus SHAP', np.float64(0.022), [0.001, 0.042]), 'Reversed': ([0.287, 0.301], 'minus SHAP', np.float64(0.076), [0.061, 0.09])}
+   added minus none 0.0038 [0.004, 0.004]
+   by motif
+motif     direct  confounding  latent  mediation  collider  mixed
+kind                                                             
+Added      0.021        0.026   0.131      0.025     0.021  0.026
+None       0.019        0.023   0.126      0.022     0.016  0.020
+Removed    0.250        0.219   0.351      0.240     0.177  0.204
+Reversed   0.250        0.264   0.351      0.268     0.340  0.292
+   paired tests [np.float64(6.083559849691437e-51), np.float64(6.083559849691437e-51), np.float64(8.566959841569203e-34)]
+   added edges into Y / elsewhere {False: 0.0451, True: 0.0482}
+boosting 26571
+              tv     mae  regret    wins      sh
+kind                                            
+Added     0.0603  0.0269  0.0316  0.9120  0.2185
+None      0.0469  0.0218  0.0306  0.9633  0.2185
+Removed   0.2402  0.0744  0.0979  0.4217  0.2185
+Reversed  0.2964  0.0910  0.1139  0.3169  0.2185
+{'None': ([0.042, 0.052], 'minus SHAP', np.float64(-0.172), [-0.19, -0.154]), 'Added': ([0.055, 0.065], 'minus SHAP', np.float64(-0.158), [-0.176, -0.141]), 'Removed': ([0.233, 0.248], 'minus SHAP', np.float64(0.022), [0.001, 0.042]), 'Reversed': ([0.289, 0.303], 'minus SHAP', np.float64(0.078), [0.063, 0.092])}
+   added minus none 0.0133 [0.013, 0.014]
+   by motif
+motif     direct  confounding  latent  mediation  collider  mixed
+kind                                                             
+Added      0.034        0.057   0.135      0.043     0.040  0.052
+None       0.023        0.043   0.122      0.035     0.021  0.037
+Removed    0.250        0.218   0.344      0.236     0.180  0.212
+Reversed   0.250        0.271   0.344      0.267     0.349  0.298
+   paired tests [np.float64(6.083559849691437e-51), np.float64(6.083559849691437e-51), np.float64(4.268425651751326e-34)]
+   added edges into Y / elsewhere {False: 0.0627, True: 0.0658}
