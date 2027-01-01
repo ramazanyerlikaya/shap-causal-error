@@ -1,0 +1,433 @@
+cond,target,sensor,seed,model,tv,regret
+causes,ir_1,ir_2,0,boosting,0.023318060152624873,0.0
+causes,ir_1,ir_2,0,additive splines,0.019934790187521274,0.0
+causes,ir_1,ir_3,0,boosting,0.021578884465953636,0.0
+causes,ir_1,ir_3,0,additive splines,0.02193902162528243,0.0
+causes,ir_1,vis_2,0,boosting,0.023318060152624873,0.0
+causes,ir_1,vis_2,0,additive splines,0.019934790187521274,0.0
+causes,ir_1,vis_3,0,boosting,0.021578884465953636,0.0
+causes,ir_1,vis_3,0,additive splines,0.02193902162528243,0.0
+causes,ir_2,ir_1,0,boosting,0.015927248580892617,0.0
+causes,ir_2,ir_1,0,additive splines,0.018163963207933353,0.0
+causes,ir_2,ir_3,0,boosting,0.014547861713557625,0.0
+causes,ir_2,ir_3,0,additive splines,0.01766836572064012,0.0
+causes,ir_2,vis_1,0,boosting,0.015927248580892617,0.0
+causes,ir_2,vis_1,0,additive splines,0.018163963207933353,0.0
+causes,ir_2,vis_3,0,boosting,0.014547861713557625,0.0
+causes,ir_2,vis_3,0,additive splines,0.01766836572064012,0.0
+causes,ir_3,ir_1,0,boosting,0.024975404761013342,0.0
+causes,ir_3,ir_1,0,additive splines,0.015544585550987748,0.0
+causes,ir_3,ir_2,0,boosting,0.02482117435876006,0.0
+causes,ir_3,ir_2,0,additive splines,0.014136735495621333,0.0
+causes,ir_3,vis_1,0,boosting,0.024975404761013342,0.0
+causes,ir_3,vis_1,0,additive splines,0.015544585550987748,0.0
+causes,ir_3,vis_2,0,boosting,0.02482117435876006,0.0
+causes,ir_3,vis_2,0,additive splines,0.014136735495621333,0.0
+causes,vis_1,ir_2,0,boosting,0.025493549452490473,0.0
+causes,vis_1,ir_2,0,additive splines,0.019591790351230626,0.0
+causes,vis_1,ir_3,0,boosting,0.02777565222211953,0.0
+causes,vis_1,ir_3,0,additive splines,0.020042362590215003,0.0
+causes,vis_1,vis_2,0,boosting,0.025493549452490473,0.0
+causes,vis_1,vis_2,0,additive splines,0.019591790351230626,0.0
+causes,vis_1,vis_3,0,boosting,0.02777565222211953,0.0
+causes,vis_1,vis_3,0,additive splines,0.020042362590215003,0.0
+causes,vis_2,ir_1,0,boosting,0.020265888143424234,0.0
+causes,vis_2,ir_1,0,additive splines,0.023528708042431408,0.0
+causes,vis_2,ir_3,0,boosting,0.024901529455691226,0.0
+causes,vis_2,ir_3,0,additive splines,0.024563242510985246,0.0
+causes,vis_2,vis_1,0,boosting,0.020265888143424234,0.0
+causes,vis_2,vis_1,0,additive splines,0.023528708042431408,0.0
+causes,vis_2,vis_3,0,boosting,0.024901529455691226,0.0
+causes,vis_2,vis_3,0,additive splines,0.024563242510985246,0.0
+causes,vis_3,ir_1,0,boosting,0.030199476234074374,0.0
+causes,vis_3,ir_1,0,additive splines,0.017397858109499426,0.0
+causes,vis_3,ir_2,0,boosting,0.023584718652503098,0.0
+causes,vis_3,ir_2,0,additive splines,0.009784170656743429,0.0
+causes,vis_3,vis_1,0,boosting,0.030199476234074374,0.0
+causes,vis_3,vis_1,0,additive splines,0.017397858109499426,0.0
+causes,vis_3,vis_2,0,boosting,0.023584718652503098,0.0
+causes,vis_3,vis_2,0,additive splines,0.009784170656743429,0.0
+sensors,ir_1,ir_2,0,boosting,0.29713359889729507,0.0
+sensors,ir_1,ir_2,0,additive splines,0.03607628657820989,0.0
+sensors,ir_1,ir_3,0,boosting,0.19850311042468488,0.0
+sensors,ir_1,ir_3,0,additive splines,0.02900781856094524,0.0
+sensors,ir_1,vis_2,0,boosting,0.14573998286652035,0.0
+sensors,ir_1,vis_2,0,additive splines,0.0362259568502761,0.0
+sensors,ir_1,vis_3,0,boosting,0.10430310420017913,0.0
+sensors,ir_1,vis_3,0,additive splines,0.025794843687853584,0.0
+sensors,ir_2,ir_1,0,boosting,0.312339197793476,0.0
+sensors,ir_2,ir_1,0,additive splines,0.04122615386915575,0.0
+sensors,ir_2,ir_3,0,boosting,0.27674914404604983,0.0
+sensors,ir_2,ir_3,0,additive splines,0.07869745162050192,0.0
+sensors,ir_2,vis_1,0,boosting,0.14604721224769251,0.0
+sensors,ir_2,vis_1,0,additive splines,0.02257337773542167,0.0
+sensors,ir_2,vis_3,0,boosting,0.14108997618690844,0.0
+sensors,ir_2,vis_3,0,additive splines,0.07498117096180391,0.0
+sensors,ir_3,ir_1,0,boosting,0.26210910118790287,0.0
+sensors,ir_3,ir_1,0,additive splines,0.04476995593007045,0.0
+sensors,ir_3,ir_2,0,boosting,0.3431876413962476,0.0
+sensors,ir_3,ir_2,0,additive splines,0.11575107709994395,0.0
+sensors,ir_3,vis_1,0,boosting,0.16347096695841384,0.0
+sensors,ir_3,vis_1,0,additive splines,0.03950003279971475,0.0
+sensors,ir_3,vis_2,0,boosting,0.23209073752304146,0.0
+sensors,ir_3,vis_2,0,additive splines,0.11942777970404667,0.0
+sensors,vis_1,ir_2,0,boosting,0.1166653157892717,0.0
+sensors,vis_1,ir_2,0,additive splines,0.023011956735349393,0.0
+sensors,vis_1,ir_3,0,boosting,0.0908469013910273,0.0
+sensors,vis_1,ir_3,0,additive splines,0.025810844190964154,0.0
+sensors,vis_1,vis_2,0,boosting,0.32519438138268064,0.0
+sensors,vis_1,vis_2,0,additive splines,0.04976131921349426,0.0
+sensors,vis_1,vis_3,0,boosting,0.2596203955471635,0.0
+sensors,vis_1,vis_3,0,additive splines,0.03851719087176515,0.0
+sensors,vis_2,ir_1,0,boosting,0.10889999707817279,0.0
+sensors,vis_2,ir_1,0,additive splines,0.032676949690802405,0.0
+sensors,vis_2,ir_3,0,boosting,0.13329274871154348,0.0
+sensors,vis_2,ir_3,0,additive splines,0.06615264232062174,0.0
+sensors,vis_2,vis_1,0,boosting,0.31190775436597273,0.0
+sensors,vis_2,vis_1,0,additive splines,0.03056928512056468,0.0
+sensors,vis_2,vis_3,0,boosting,0.2835555689848599,0.0
+sensors,vis_2,vis_3,0,additive splines,0.08962868905956672,0.0
+sensors,vis_3,ir_1,0,boosting,0.0947764469981297,0.0
+sensors,vis_3,ir_1,0,additive splines,0.042952733634085305,0.0
+sensors,vis_3,ir_2,0,boosting,0.14959183276470187,0.0
+sensors,vis_3,ir_2,0,additive splines,0.10130025069188657,0.0
+sensors,vis_3,vis_1,0,boosting,0.295131049910463,0.0
+sensors,vis_3,vis_1,0,additive splines,0.023594935856682202,0.0
+sensors,vis_3,vis_2,0,boosting,0.43824418034112456,1.0987424590574697
+sensors,vis_3,vis_2,0,additive splines,0.1339704044228041,0.0
+hidden,ir_1,ir_2,0,boosting,0.8755233127641212,0.6899759151611508
+hidden,ir_1,ir_2,0,additive splines,0.918805390816739,0.6899759151611508
+hidden,ir_1,ir_3,0,boosting,0.8778172099913343,0.6899759151611508
+hidden,ir_1,ir_3,0,additive splines,0.9139679682264499,0.6899759151611508
+hidden,ir_1,vis_2,0,boosting,0.6243734090023239,0.6899759151611508
+hidden,ir_1,vis_2,0,additive splines,0.6054577410836272,0.6899759151611508
+hidden,ir_1,vis_3,0,boosting,0.686222646601879,0.6899759151611508
+hidden,ir_1,vis_3,0,additive splines,0.6826556700256972,0.6899759151611508
+hidden,ir_2,ir_1,0,boosting,0.8717291976387305,0.6449313830457577
+hidden,ir_2,ir_1,0,additive splines,0.9059022296633578,0.6449313830457577
+hidden,ir_2,ir_3,0,boosting,0.9017607995879768,0.6449313830457577
+hidden,ir_2,ir_3,0,additive splines,0.9198228217677236,0.6449313830457577
+hidden,ir_2,vis_1,0,boosting,0.6491073766843136,0.6449313830457577
+hidden,ir_2,vis_1,0,additive splines,0.641884592821593,0.6449313830457577
+hidden,ir_2,vis_3,0,boosting,0.6869102389763951,0.6449313830457577
+hidden,ir_2,vis_3,0,additive splines,0.672145597168632,0.6449313830457577
+hidden,ir_3,ir_1,0,boosting,0.8612198511460516,0.6896159816517077
+hidden,ir_3,ir_1,0,additive splines,0.887578698457048,0.6896159816517077
+hidden,ir_3,ir_2,0,boosting,0.876747858518449,0.6896159816517077
+hidden,ir_3,ir_2,0,additive splines,0.9023364013749376,0.6896159816517077
+hidden,ir_3,vis_1,0,boosting,0.6816241347959731,0.6896159816517077
+hidden,ir_3,vis_1,0,additive splines,0.6565993749760243,0.6896159816517077
+hidden,ir_3,vis_2,0,boosting,0.6351643951018341,0.6896159816517077
+hidden,ir_3,vis_2,0,additive splines,0.611576076000488,0.6896159816517077
+hidden,vis_1,ir_2,0,boosting,0.6159680430701255,0.6538382966158287
+hidden,vis_1,ir_2,0,additive splines,0.5876062033608223,0.6538382966158287
+hidden,vis_1,ir_3,0,boosting,0.6482339173171323,0.6538382966158287
+hidden,vis_1,ir_3,0,additive splines,0.6450660227072506,0.6538382966158287
+hidden,vis_1,vis_2,0,boosting,0.877366782846619,0.6538382966158287
+hidden,vis_1,vis_2,0,additive splines,0.8942772533639005,0.6538382966158287
+hidden,vis_1,vis_3,0,boosting,0.8850821297940312,0.6538382966158287
+hidden,vis_1,vis_3,0,additive splines,0.8913168651080658,0.6538382966158287
+hidden,vis_2,ir_1,0,boosting,0.6115923690354124,0.5658610566998963
+hidden,vis_2,ir_1,0,additive splines,0.5900981701859656,0.5658610566998963
+hidden,vis_2,ir_3,0,boosting,0.6247560811089796,0.5658610566998963
+hidden,vis_2,ir_3,0,additive splines,0.6168605289178579,0.5658610566998963
+hidden,vis_2,vis_1,0,boosting,0.9309634116113392,0.5658610566998963
+hidden,vis_2,vis_1,0,additive splines,0.9692681084360455,0.5658610566998963
+hidden,vis_2,vis_3,0,boosting,0.9240186235567687,0.5658610566998963
+hidden,vis_2,vis_3,0,additive splines,0.9393705266675267,0.5658610566998963
+hidden,vis_3,ir_1,0,boosting,0.6274767388521099,0.6185270914189532
+hidden,vis_3,ir_1,0,additive splines,0.5990654927114213,0.6185270914189532
+hidden,vis_3,ir_2,0,boosting,0.5864475793694922,0.6185270914189532
+hidden,vis_3,ir_2,0,additive splines,0.5695732526213,0.6185270914189532
+hidden,vis_3,vis_1,0,boosting,0.9115022158647006,0.6185270914189532
+hidden,vis_3,vis_1,0,additive splines,0.9309874216121459,0.6185270914189532
+hidden,vis_3,vis_2,0,boosting,0.8942654312102518,0.6185270914189532
+hidden,vis_3,vis_2,0,additive splines,0.9211621404638131,0.6185270914189532
+causes,ir_1,ir_2,1,boosting,0.014364247142727497,0.0
+causes,ir_1,ir_2,1,additive splines,0.011559805185892153,0.0
+causes,ir_1,ir_3,1,boosting,0.013610105884632982,0.0
+causes,ir_1,ir_3,1,additive splines,0.008889669155122775,0.0
+causes,ir_1,vis_2,1,boosting,0.014364247142727497,0.0
+causes,ir_1,vis_2,1,additive splines,0.011559805185892153,0.0
+causes,ir_1,vis_3,1,boosting,0.013610105884632982,0.0
+causes,ir_1,vis_3,1,additive splines,0.008889669155122775,0.0
+causes,ir_2,ir_1,1,boosting,0.02864794707799073,0.0
+causes,ir_2,ir_1,1,additive splines,0.015528275426102951,0.0
+causes,ir_2,ir_3,1,boosting,0.02573226000702697,0.0
+causes,ir_2,ir_3,1,additive splines,0.014380711571417865,0.0
+causes,ir_2,vis_1,1,boosting,0.02864794707799073,0.0
+causes,ir_2,vis_1,1,additive splines,0.015528275426102951,0.0
+causes,ir_2,vis_3,1,boosting,0.02573226000702697,0.0
+causes,ir_2,vis_3,1,additive splines,0.014380711571417865,0.0
+causes,ir_3,ir_1,1,boosting,0.025872490100447357,0.0
+causes,ir_3,ir_1,1,additive splines,0.008133245179568826,0.0
+causes,ir_3,ir_2,1,boosting,0.023254000664884155,0.0
+causes,ir_3,ir_2,1,additive splines,0.011045629273724843,0.0
+causes,ir_3,vis_1,1,boosting,0.025872490100447357,0.0
+causes,ir_3,vis_1,1,additive splines,0.008133245179568826,0.0
+causes,ir_3,vis_2,1,boosting,0.023254000664884155,0.0
+causes,ir_3,vis_2,1,additive splines,0.011045629273724843,0.0
+causes,vis_1,ir_2,1,boosting,0.020531510933479147,0.0
+causes,vis_1,ir_2,1,additive splines,0.02492923638237901,0.0
+causes,vis_1,ir_3,1,boosting,0.021298595854554153,0.0
+causes,vis_1,ir_3,1,additive splines,0.024180515294327125,0.0
+causes,vis_1,vis_2,1,boosting,0.020531510933479147,0.0
+causes,vis_1,vis_2,1,additive splines,0.02492923638237901,0.0
+causes,vis_1,vis_3,1,boosting,0.021298595854554153,0.0
+causes,vis_1,vis_3,1,additive splines,0.024180515294327125,0.0
+causes,vis_2,ir_1,1,boosting,0.031102295764556143,0.0
+causes,vis_2,ir_1,1,additive splines,0.0328328553758614,0.0
+causes,vis_2,ir_3,1,boosting,0.029132722377605186,0.0
+causes,vis_2,ir_3,1,additive splines,0.031129416831797305,0.0
+causes,vis_2,vis_1,1,boosting,0.031102295764556143,0.0
+causes,vis_2,vis_1,1,additive splines,0.0328328553758614,0.0
+causes,vis_2,vis_3,1,boosting,0.029132722377605186,0.0
+causes,vis_2,vis_3,1,additive splines,0.031129416831797305,0.0
+causes,vis_3,ir_1,1,boosting,0.03892909385469126,0.0
+causes,vis_3,ir_1,1,additive splines,0.02945112639162318,0.0
+causes,vis_3,ir_2,1,boosting,0.04554624639828118,0.0
+causes,vis_3,ir_2,1,additive splines,0.036380970350457134,0.0
+causes,vis_3,vis_1,1,boosting,0.03892909385469126,0.0
+causes,vis_3,vis_1,1,additive splines,0.02945112639162318,0.0
+causes,vis_3,vis_2,1,boosting,0.04554624639828118,0.0
+causes,vis_3,vis_2,1,additive splines,0.036380970350457134,0.0
+sensors,ir_1,ir_2,1,boosting,0.2760273910900247,0.0
+sensors,ir_1,ir_2,1,additive splines,0.04598033646988812,0.0
+sensors,ir_1,ir_3,1,boosting,0.2540808145324821,0.0
+sensors,ir_1,ir_3,1,additive splines,0.06447019399400655,0.0
+sensors,ir_1,vis_2,1,boosting,0.1259335193683998,0.0
+sensors,ir_1,vis_2,1,additive splines,0.05920820257369437,0.0
+sensors,ir_1,vis_3,1,boosting,0.09378136812067402,0.0
+sensors,ir_1,vis_3,1,additive splines,0.0500132608192871,0.0
+sensors,ir_2,ir_1,1,boosting,0.3176861017520016,0.0
+sensors,ir_2,ir_1,1,additive splines,0.036263602121927974,0.0
+sensors,ir_2,ir_3,1,boosting,0.22480650451245793,0.0
+sensors,ir_2,ir_3,1,additive splines,0.03172277520100518,0.0
+sensors,ir_2,vis_1,1,boosting,0.13579989871263104,0.0
+sensors,ir_2,vis_1,1,additive splines,0.02848683976760081,0.0
+sensors,ir_2,vis_3,1,boosting,0.11550937698908656,0.0
+sensors,ir_2,vis_3,1,additive splines,0.031799187000282565,0.0
+sensors,ir_3,ir_1,1,boosting,0.3094337517415715,0.0
+sensors,ir_3,ir_1,1,additive splines,0.11347620306414857,0.0
+sensors,ir_3,ir_2,1,boosting,0.29748085807290636,0.0
+sensors,ir_3,ir_2,1,additive splines,0.07778640823583965,0.0
+sensors,ir_3,vis_1,1,boosting,0.158058594413918,0.0
+sensors,ir_3,vis_1,1,additive splines,0.0864783761346887,0.0
+sensors,ir_3,vis_2,1,boosting,0.1429615149411598,0.0
+sensors,ir_3,vis_2,1,additive splines,0.09068664754290345,0.0
+sensors,vis_1,ir_2,1,boosting,0.12280475280645928,0.0
+sensors,vis_1,ir_2,1,additive splines,0.0403475659060715,0.0
+sensors,vis_1,ir_3,1,boosting,0.11154116455859137,0.0
+sensors,vis_1,ir_3,1,additive splines,0.05389142544473256,0.0
+sensors,vis_1,vis_2,1,boosting,0.25806952514477965,0.0
+sensors,vis_1,vis_2,1,additive splines,0.05449623417458867,0.0
+sensors,vis_1,vis_3,1,boosting,0.22172918574332312,0.0
+sensors,vis_1,vis_3,1,additive splines,0.05716613489743712,0.0
+sensors,vis_2,ir_1,1,boosting,0.1388254364941998,0.0
+sensors,vis_2,ir_1,1,additive splines,0.061378158433365915,0.0
+sensors,vis_2,ir_3,1,boosting,0.10801111274444164,0.0
+sensors,vis_2,ir_3,1,additive splines,0.054671853986993715,0.0
+sensors,vis_2,vis_1,1,boosting,0.3584713727185236,0.0
+sensors,vis_2,vis_1,1,additive splines,0.05073106210069413,0.0
+sensors,vis_2,vis_3,1,boosting,0.24275809703179677,0.0
+sensors,vis_2,vis_3,1,additive splines,0.06099791785297764,0.0
+sensors,vis_3,ir_1,1,boosting,0.10538102584264233,0.0
+sensors,vis_3,ir_1,1,additive splines,0.06574922197296301,0.0
+sensors,vis_3,ir_2,1,boosting,0.13435241858025065,0.0
+sensors,vis_3,ir_2,1,additive splines,0.05400872706172099,0.0
+sensors,vis_3,vis_1,1,boosting,0.3315824500834028,0.0
+sensors,vis_3,vis_1,1,additive splines,0.07524444236701094,0.0
+sensors,vis_3,vis_2,1,boosting,0.32928126824790716,0.0
+sensors,vis_3,vis_2,1,additive splines,0.0931441363287171,0.0
+hidden,ir_1,ir_2,1,boosting,0.8935353559692226,0.7195914135360426
+hidden,ir_1,ir_2,1,additive splines,0.8979309264149633,0.7195914135360426
+hidden,ir_1,ir_3,1,boosting,0.9142817119877593,0.7195914135360426
+hidden,ir_1,ir_3,1,additive splines,0.9452717334107592,0.7195914135360426
+hidden,ir_1,vis_2,1,boosting,0.6256889398742458,0.7195914135360426
+hidden,ir_1,vis_2,1,additive splines,0.6106986800099841,0.7195914135360426
+hidden,ir_1,vis_3,1,boosting,0.6678930913086512,0.7195914135360426
+hidden,ir_1,vis_3,1,additive splines,0.6713600738785054,0.7195914135360426
+hidden,ir_2,ir_1,1,boosting,0.903907049351182,0.6741956956821857
+hidden,ir_2,ir_1,1,additive splines,0.9121081657104879,0.6741956956821857
+hidden,ir_2,ir_3,1,boosting,0.9021133227504985,0.6741956956821857
+hidden,ir_2,ir_3,1,additive splines,0.9106756469376724,0.6741956956821857
+hidden,ir_2,vis_1,1,boosting,0.6097137254499756,0.6741956956821857
+hidden,ir_2,vis_1,1,additive splines,0.5933812253967444,0.6741956956821857
+hidden,ir_2,vis_3,1,boosting,0.6676931324769729,0.6741956956821857
+hidden,ir_2,vis_3,1,additive splines,0.6558833133113116,0.6741956956821857
+hidden,ir_3,ir_1,1,boosting,0.8661898739755225,0.7178966333438663
+hidden,ir_3,ir_1,1,additive splines,0.8933653482257942,0.7178966333438663
+hidden,ir_3,ir_2,1,boosting,0.8667053419180972,0.7178966333438663
+hidden,ir_3,ir_2,1,additive splines,0.8717882695743332,0.7178966333438663
+hidden,ir_3,vis_1,1,boosting,0.6154692369698237,0.7178966333438663
+hidden,ir_3,vis_1,1,additive splines,0.6064201652456378,0.7178966333438663
+hidden,ir_3,vis_2,1,boosting,0.6323284931392111,0.7178966333438663
+hidden,ir_3,vis_2,1,additive splines,0.6194290038487253,0.7178966333438663
+hidden,vis_1,ir_2,1,boosting,0.6345101703936509,0.6740882695293868
+hidden,vis_1,ir_2,1,additive splines,0.6071379516502995,0.6740882695293868
+hidden,vis_1,ir_3,1,boosting,0.6505877780108353,0.6740882695293868
+hidden,vis_1,ir_3,1,additive splines,0.6433853182307718,0.6740882695293868
+hidden,vis_1,vis_2,1,boosting,0.8925095966568359,0.6740882695293868
+hidden,vis_1,vis_2,1,additive splines,0.8956883675167927,0.6740882695293868
+hidden,vis_1,vis_3,1,boosting,0.883568635069146,0.6740882695293868
+hidden,vis_1,vis_3,1,additive splines,0.9273110439635737,0.6740882695293868
+hidden,vis_2,ir_1,1,boosting,0.5968224291271713,0.6006996828233655
+hidden,vis_2,ir_1,1,additive splines,0.565940446416024,0.6006996828233655
+hidden,vis_2,ir_3,1,boosting,0.6405996848792759,0.6006996828233655
+hidden,vis_2,ir_3,1,additive splines,0.611444599742659,0.6006996828233655
+hidden,vis_2,vis_1,1,boosting,0.9177192071511272,0.6006996828233655
+hidden,vis_2,vis_1,1,additive splines,0.9672294095219229,0.6006996828233655
+hidden,vis_2,vis_3,1,boosting,0.9103793572747834,0.6006996828233655
+hidden,vis_2,vis_3,1,additive splines,0.9464129128939186,0.6006996828233655
+hidden,vis_3,ir_1,1,boosting,0.6156941361779431,0.6543760691058883
+hidden,vis_3,ir_1,1,additive splines,0.5868314410548616,0.6543760691058883
+hidden,vis_3,ir_2,1,boosting,0.6220021659096424,0.6543760691058883
+hidden,vis_3,ir_2,1,additive splines,0.6008307574206043,0.6543760691058883
+hidden,vis_3,vis_1,1,boosting,0.8989171990551195,0.6543760691058883
+hidden,vis_3,vis_1,1,additive splines,0.9322970967661848,0.6543760691058883
+hidden,vis_3,vis_2,1,boosting,0.8754869780765971,0.6543760691058883
+hidden,vis_3,vis_2,1,additive splines,0.8807134232532705,0.6543760691058883
+causes,ir_1,ir_2,2,boosting,0.021363048695896832,0.0
+causes,ir_1,ir_2,2,additive splines,0.006780659011608245,0.0
+causes,ir_1,ir_3,2,boosting,0.022522013272879754,0.0
+causes,ir_1,ir_3,2,additive splines,0.00936819373923728,0.0
+causes,ir_1,vis_2,2,boosting,0.021363048695896832,0.0
+causes,ir_1,vis_2,2,additive splines,0.006780659011608245,0.0
+causes,ir_1,vis_3,2,boosting,0.022522013272879754,0.0
+causes,ir_1,vis_3,2,additive splines,0.00936819373923728,0.0
+causes,ir_2,ir_1,2,boosting,0.014925971468655394,0.0
+causes,ir_2,ir_1,2,additive splines,0.018996503070277938,0.0
+causes,ir_2,ir_3,2,boosting,0.01894935628282991,0.0
+causes,ir_2,ir_3,2,additive splines,0.021262107803089167,0.0
+causes,ir_2,vis_1,2,boosting,0.014925971468655394,0.0
+causes,ir_2,vis_1,2,additive splines,0.018996503070277938,0.0
+causes,ir_2,vis_3,2,boosting,0.01894935628282991,0.0
+causes,ir_2,vis_3,2,additive splines,0.021262107803089167,0.0
+causes,ir_3,ir_1,2,boosting,0.025024200111179867,0.0
+causes,ir_3,ir_1,2,additive splines,0.021557605597628406,0.0
+causes,ir_3,ir_2,2,boosting,0.02071533707992385,0.0
+causes,ir_3,ir_2,2,additive splines,0.021270143398774508,0.0
+causes,ir_3,vis_1,2,boosting,0.025024200111179867,0.0
+causes,ir_3,vis_1,2,additive splines,0.021557605597628406,0.0
+causes,ir_3,vis_2,2,boosting,0.02071533707992385,0.0
+causes,ir_3,vis_2,2,additive splines,0.021270143398774508,0.0
+causes,vis_1,ir_2,2,boosting,0.03223008857155755,0.0
+causes,vis_1,ir_2,2,additive splines,0.035181218615334735,0.0
+causes,vis_1,ir_3,2,boosting,0.03153014724207534,0.0
+causes,vis_1,ir_3,2,additive splines,0.034674551807479706,0.0
+causes,vis_1,vis_2,2,boosting,0.03223008857155755,0.0
+causes,vis_1,vis_2,2,additive splines,0.035181218615334735,0.0
+causes,vis_1,vis_3,2,boosting,0.03153014724207534,0.0
+causes,vis_1,vis_3,2,additive splines,0.034674551807479706,0.0
+causes,vis_2,ir_1,2,boosting,0.026289700470824642,0.0
+causes,vis_2,ir_1,2,additive splines,0.03161169580179177,0.0
+causes,vis_2,ir_3,2,boosting,0.030409339098140642,0.0
+causes,vis_2,ir_3,2,additive splines,0.03324090960019148,0.0
+causes,vis_2,vis_1,2,boosting,0.026289700470824642,0.0
+causes,vis_2,vis_1,2,additive splines,0.03161169580179177,0.0
+causes,vis_2,vis_3,2,boosting,0.030409339098140642,0.0
+causes,vis_2,vis_3,2,additive splines,0.03324090960019148,0.0
+causes,vis_3,ir_1,2,boosting,0.024085737855364282,0.0
+causes,vis_3,ir_1,2,additive splines,0.019581174229010557,0.0
+causes,vis_3,ir_2,2,boosting,0.02433297815786132,0.0
+causes,vis_3,ir_2,2,additive splines,0.018843648416927105,0.0
+causes,vis_3,vis_1,2,boosting,0.024085737855364282,0.0
+causes,vis_3,vis_1,2,additive splines,0.019581174229010557,0.0
+causes,vis_3,vis_2,2,boosting,0.02433297815786132,0.0
+causes,vis_3,vis_2,2,additive splines,0.018843648416927105,0.0
+sensors,ir_1,ir_2,2,boosting,0.30020236731525624,0.0
+sensors,ir_1,ir_2,2,additive splines,0.046200997734989646,0.0
+sensors,ir_1,ir_3,2,boosting,0.2076129099290106,0.0
+sensors,ir_1,ir_3,2,additive splines,0.044500763083205705,0.0
+sensors,ir_1,vis_2,2,boosting,0.17623833900914254,0.0
+sensors,ir_1,vis_2,2,additive splines,0.06465542019319521,0.0
+sensors,ir_1,vis_3,2,boosting,0.08776169509292606,0.0
+sensors,ir_1,vis_3,2,additive splines,0.021060094648484774,0.0
+sensors,ir_2,ir_1,2,boosting,0.34365895306900407,0.0
+sensors,ir_2,ir_1,2,additive splines,0.0940804765141439,0.0
+sensors,ir_2,ir_3,2,boosting,0.2522709357710297,0.0
+sensors,ir_2,ir_3,2,additive splines,0.07611272752832,0.0
+sensors,ir_2,vis_1,2,boosting,0.18325302256085493,0.0
+sensors,ir_2,vis_1,2,additive splines,0.06710475511212044,0.0
+sensors,ir_2,vis_3,2,boosting,0.09633009910419102,0.0
+sensors,ir_2,vis_3,2,additive splines,0.05449438180748374,0.0
+sensors,ir_3,ir_1,2,boosting,0.3170752380460877,0.0
+sensors,ir_3,ir_1,2,additive splines,0.08245274192586197,0.0
+sensors,ir_3,ir_2,2,boosting,0.27374726879996264,0.0
+sensors,ir_3,ir_2,2,additive splines,0.060887967597977675,0.0
+sensors,ir_3,vis_1,2,boosting,0.18924093813797538,0.0
+sensors,ir_3,vis_1,2,additive splines,0.08987750813611263,0.0
+sensors,ir_3,vis_2,2,boosting,0.15551650644775453,0.0
+sensors,ir_3,vis_2,2,additive splines,0.06974154836755016,0.0
+sensors,vis_1,ir_2,2,boosting,0.09921795735082031,0.0
+sensors,vis_1,ir_2,2,additive splines,0.042545156012767676,0.0
+sensors,vis_1,ir_3,2,boosting,0.10890943380670959,0.0
+sensors,vis_1,ir_3,2,additive splines,0.05114839479999686,0.0
+sensors,vis_1,vis_2,2,boosting,0.3040431503391089,0.0
+sensors,vis_1,vis_2,2,additive splines,0.07965512116557713,0.0
+sensors,vis_1,vis_3,2,boosting,0.21834371164052313,0.0
+sensors,vis_1,vis_3,2,additive splines,0.05979085428002393,0.0
+sensors,vis_2,ir_1,2,boosting,0.12702294314797583,0.0
+sensors,vis_2,ir_1,2,additive splines,0.09175315085853825,0.0
+sensors,vis_2,ir_3,2,boosting,0.11903279023851407,0.0
+sensors,vis_2,ir_3,2,additive splines,0.06876260830979826,0.0
+sensors,vis_2,vis_1,2,boosting,0.3612797619887571,0.0
+sensors,vis_2,vis_1,2,additive splines,0.09731048426166192,0.0
+sensors,vis_2,vis_3,2,boosting,0.22157611814859765,0.0
+sensors,vis_2,vis_3,2,additive splines,0.07124379890842433,0.0
+sensors,vis_3,ir_1,2,boosting,0.09946177360724612,0.0
+sensors,vis_3,ir_1,2,additive splines,0.025839920914723796,0.0
+sensors,vis_3,ir_2,2,boosting,0.1072277430317785,0.0
+sensors,vis_3,ir_2,2,additive splines,0.025379022346145585,0.0
+sensors,vis_3,vis_1,2,boosting,0.3434950705891285,0.0
+sensors,vis_3,vis_1,2,additive splines,0.06443349600505693,0.0
+sensors,vis_3,vis_2,2,boosting,0.3182331328905382,0.0
+sensors,vis_3,vis_2,2,additive splines,0.06095854460121805,0.0
+hidden,ir_1,ir_2,2,boosting,0.8693549911266336,0.693616160504314
+hidden,ir_1,ir_2,2,additive splines,0.893476771987233,0.693616160504314
+hidden,ir_1,ir_3,2,boosting,0.8869432112219731,0.693616160504314
+hidden,ir_1,ir_3,2,additive splines,0.9124159445406341,0.693616160504314
+hidden,ir_1,vis_2,2,boosting,0.6397442862015895,0.693616160504314
+hidden,ir_1,vis_2,2,additive splines,0.6300537091217399,0.693616160504314
+hidden,ir_1,vis_3,2,boosting,0.6826245744769516,0.693616160504314
+hidden,ir_1,vis_3,2,additive splines,0.6800863838672512,0.693616160504314
+hidden,ir_2,ir_1,2,boosting,0.8989210811344741,0.656378639968329
+hidden,ir_2,ir_1,2,additive splines,0.913674597970157,0.656378639968329
+hidden,ir_2,ir_3,2,boosting,0.9226083259867706,0.656378639968329
+hidden,ir_2,ir_3,2,additive splines,0.9416388445187445,0.656378639968329
+hidden,ir_2,vis_1,2,boosting,0.6376371947391403,0.656378639968329
+hidden,ir_2,vis_1,2,additive splines,0.6250155983173563,0.656378639968329
+hidden,ir_2,vis_3,2,boosting,0.6936546583816726,0.656378639968329
+hidden,ir_2,vis_3,2,additive splines,0.6902993972896623,0.656378639968329
+hidden,ir_3,ir_1,2,boosting,0.8356841840653979,0.7069221348898727
+hidden,ir_3,ir_1,2,additive splines,0.8628885056944138,0.7069221348898727
+hidden,ir_3,ir_2,2,boosting,0.8430018192798499,0.7069221348898727
+hidden,ir_3,ir_2,2,additive splines,0.8564947445693323,0.7069221348898727
+hidden,ir_3,vis_1,2,boosting,0.6695649338278408,0.7069221348898727
+hidden,ir_3,vis_1,2,additive splines,0.6369114643204306,0.7069221348898727
+hidden,ir_3,vis_2,2,boosting,0.6698313068953108,0.7069221348898727
+hidden,ir_3,vis_2,2,additive splines,0.6536468669554969,0.7069221348898727
+hidden,vis_1,ir_2,2,boosting,0.6263667735645053,0.6527387290705503
+hidden,vis_1,ir_2,2,additive splines,0.6136486566445991,0.6527387290705503
+hidden,vis_1,ir_3,2,boosting,0.6687652431091402,0.6527387290705503
+hidden,vis_1,ir_3,2,additive splines,0.6497668691478644,0.6527387290705503
+hidden,vis_1,vis_2,2,boosting,0.8320539958980174,0.6527387290705503
+hidden,vis_1,vis_2,2,additive splines,0.8255508231613083,0.6527387290705503
+hidden,vis_1,vis_3,2,boosting,0.8516264304717194,0.6527387290705503
+hidden,vis_1,vis_3,2,additive splines,0.8501376553979633,0.6527387290705503
+hidden,vis_2,ir_1,2,boosting,0.5841050777900623,0.5868385584113146
+hidden,vis_2,ir_1,2,additive splines,0.5684877978570426,0.5868385584113146
+hidden,vis_2,ir_3,2,boosting,0.6195008718560342,0.5868385584113146
+hidden,vis_2,ir_3,2,additive splines,0.6142159110297147,0.5868385584113146
+hidden,vis_2,vis_1,2,boosting,0.9071689502755871,0.5868385584113146
+hidden,vis_2,vis_1,2,additive splines,0.9234914305178412,0.5868385584113146
+hidden,vis_2,vis_3,2,boosting,0.917068154590964,0.5868385584113146
+hidden,vis_2,vis_3,2,additive splines,0.9565958579653636,0.5868385584113146
+hidden,vis_3,ir_1,2,boosting,0.6021572069972878,0.6327652366745752
+hidden,vis_3,ir_1,2,additive splines,0.581100008546908,0.6327652366745752
+hidden,vis_3,ir_2,2,boosting,0.6106177172259291,0.6327652366745752
+hidden,vis_3,ir_2,2,additive splines,0.5961912427172733,0.6327652366745752
+hidden,vis_3,vis_1,2,boosting,0.8892355332831225,0.6327652366745752
+hidden,vis_3,vis_1,2,additive splines,0.9345678995633206,0.6327652366745752
+hidden,vis_3,vis_2,2,boosting,0.8672678667521743,0.6327652366745752
+hidden,vis_3,vis_2,2,additive splines,0.8973920248658636,0.6327652366745752
