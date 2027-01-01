@@ -14,7 +14,7 @@ Mean absolute SHAP values explain a model, but they are often read as a ranking 
 - **Attribution:** interventional and conditional SHAP, causal Shapley values, do-Shapley values, causal effects from DoWhy-GCM, absolute correlation as a baseline.
 - **Causal discovery:** PC, GES, DirectLiNGAM and NOTEARS; RESIT, PC with a kernel test and FCI as further checks.
 - **Metrics:** total variation (TV) distance to the true effects, MAE, RMSE, sign agreement, intervention regret, rank correlation, structural Hamming distance (SHD) and edge F1.
-- **Robustness:** sample size, noise scale, significance level, second model family, interactions, and the DoWhy refutation tests (placebo treatment, random common cause, data subset).
+- **Robustness:** sample size, noise scale, significance level, second model family, gradient boosting in the GCM, interactions, and the DoWhy refutation tests (placebo treatment, random common cause, data subset).
 - **Design:** 300 structural causal models from six motifs with three seeds each, and measurements from a light tunnel and a protein-signaling study.
 
 ## Run in Colab
@@ -82,7 +82,7 @@ Python 3.13. All versions are fixed in `requirements.txt` (among others DoWhy fr
 ## Usage
     python run_all.py --stats    # statistics, tables and figures from the stored results (about two minutes)
     python run_all.py --quick    # small trial run with 4 models per motif (about 25 minutes on 2 cores)
-    python run_all.py            # all experiments at full size (estimated 7-8 hours on 2 cores)
+    python run_all.py            # all experiments at full size (estimated 8-9 hours on 2 cores)
 
 The last two commands stop if `res/` contains result files, so that stored results cannot hide an error. Move the folder first. Number of processes: `JOBS=4 python run_all.py`.
 
@@ -113,9 +113,12 @@ The last two commands stop if `res/` contains result files, so that stored resul
 | Text: light tunnel with three predictive models | extra7.py tunnel (needs the light-tunnel data) | tunnel_models.csv | rev12_stats.py |
 | RESIT rows of Tables 2, 8, 12 | extra5.py resit, extra7.py resitreg | resit.csv, resit_regret.csv | rev13_stats.py |
 | Text: mediation without actionable mediators | extra8.py | upstream.csv | rev13_stats.py |
-| Text: number of draws, light tunnel against SHAP for splines | extra.py mc, extra7.py tunnel | mc.csv, tunnel_models.csv, chamber.csv | rev13_stats.py |
+| Text: light tunnel against SHAP for splines; further check: number of draws | extra.py mc, extra7.py tunnel | mc.csv, tunnel_models.csv, chamber.csv | rev13_stats.py |
 | Text: edges added into Y, sample size without the collider motif, RESIT tests per motif | extra7.py edges, run.py, extra5.py resit | edges_crn.csv, main.csv, n.csv, resit.csv | rev14_stats.py |
 | Text: regret of PC and GES against SHAP, change of the Shapley values after one wrong edge, share of the sensors | extra.py sign, extra4.py err, chamber.py | sign.csv, err.csv, chamber.csv | rev15_stats.py |
+| Text: one wrong edge with gradient boosting in the GCM | extra9.py edges | edges_gbm.csv | rev16_stats.py |
+| Table 9 (RESIT), Table 13 (SHAP for splines) | extra7.py resitreg, extra9.py splines (needs the light-tunnel data) | resit_regret.csv, tunnel_splines.csv | rev16_stats.py |
+| Text: refutation tests on the confounded feature, edges learned with a hidden color, learned graphs without NOTEARS, protein data by method | extra9.py refx1, tunnel | refute_x1.csv, tunnel_graphs.csv, main.csv, n.csv, sachs.csv | rev16_stats.py |
 | Text: FCI | extra6.py fci | fci.csv | rev11_stats.py |
 | Text: second estimate of the light-tunnel effects, linearity | extra6.py truthcheck (needs the light-tunnel data) | truthcheck.csv, tunnel_linear.csv | rev11_stats.py |
 | Text: data sets without any effect, types of discovery error, interactions and direct effects | - | main.csv, errtypes.csv, chamber.csv, inter.csv, inter2.csv | rev11_stats.py |
